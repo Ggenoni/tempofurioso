@@ -103,6 +103,8 @@ html.initialNoTransitions *,html.initialNoTransitions *::before,html.initialNoTr
 </script>
 
 <script>
+const furiosoTouchMedia=window.matchMedia('(hover: none) and (pointer: coarse)');
+const furiosoMobile=()=>furiosoTouchMedia.matches;
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
@@ -128,6 +130,39 @@ label.top{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.
 .monthBand{fill:#17324d;opacity:.028}.durationBar{stroke:#c38422;stroke-width:8;stroke-linecap:round;opacity:.62;vector-effect:non-scaling-stroke}.durationBar.estimated{stroke-dasharray:5 4;opacity:.48}.durationEnd{fill:#fff;stroke:#c38422;stroke-width:2;vector-effect:non-scaling-stroke}.durationLegend{width:22px;height:8px;border-radius:5px;background:#c38422;opacity:.7}.resumeLegend{width:23px;border-top:3px solid #7653a7;position:relative}.resumeLegend:after{content:"";position:absolute;right:-1px;top:-5px;border:4px solid transparent;border-left-color:#7653a7}.resumeNodeRing{fill:none;stroke:#7653a7;stroke-width:2;vector-effect:non-scaling-stroke}.resumeLinkGroup{opacity:0;pointer-events:none;transition:opacity .12s ease}.resumeLinkGroup.active{opacity:1}.resumeLink{fill:none;stroke:#7653a7;stroke-width:2.7;stroke-dasharray:7 4;vector-effect:non-scaling-stroke}.resumeEndpoint{fill:#fff;stroke:#7653a7;stroke-width:2.3;vector-effect:non-scaling-stroke}.resumeArrow{fill:#7653a7}.markerGroup{transition:opacity .12s ease}.markerGroup.resumeDim{opacity:.16}.markerGroup.resumeActive{filter:drop-shadow(0 0 4px rgba(118,83,167,.7))}.markerGroup.resumeActive .resumeNodeRing,.markerGroup.resumeActive .sharedRing,.markerGroup.resumeActive .singleRing,.markerGroup.resumeActive .uncertainRing{stroke:#7653a7;stroke-width:3}.tooltip .resumeText{color:#e8d8ff}.tooltip .clickHint{display:inline-block;margin-top:5px;color:#ffe3a1}.axisText{font-variant-numeric:tabular-nums}.axisTitle{font-weight:600}.controls button[aria-pressed="true"]{background:#17324d;color:#fff;border-color:#17324d}
 .reader[hidden]{display:none}.reader{position:fixed;inset:0;z-index:100}.readerBackdrop{position:absolute;inset:0;background:rgba(20,25,30,.48);backdrop-filter:blur(2px)}.readerPanel{position:absolute;right:0;top:0;height:100%;width:min(620px,92vw);background:#fbfaf6;box-shadow:-16px 0 40px rgba(0,0,0,.22);display:grid;grid-template-rows:auto auto auto 1fr;overflow:hidden}.readerHeader{padding:18px 20px 11px;background:linear-gradient(135deg,#152f48,#315c78);color:#fff;display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.readerHeader h2{font:500 25px/1.1 Georgia,serif;margin:2px 0 0}.readerEyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.78}.readerClose{font-size:28px;line-height:1;width:40px;height:40px;padding:0;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff}.readerClose:hover{background:rgba(255,255,255,.2)}.readerMeta{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 18px;background:#e9e5db;border-bottom:1px solid #d3cec3;color:#51565b}.readerMeta b{color:#17324d}.readerNav{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:8px;align-items:end;padding:10px 14px;border-bottom:1px solid #d8d3c9;background:#fff}.readerNav label span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#686d73;margin-bottom:3px}.readerText{overflow:auto;padding:8px 0 70px;scroll-behavior:smooth}.readerCantoBlock{max-width:760px;margin:0 auto;padding:10px 24px 30px}.readerCantoBlock h3{font:500 28px Georgia,serif;color:#17324d;margin:8px 0 19px;border-bottom:1px solid #d8d3c9;padding-bottom:8px}.stanza{position:relative;margin:0 0 19px;padding:8px 10px 8px 50px;border-radius:8px}.stanzaNo{position:absolute;left:8px;top:10px;color:#8b8172;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}.verse{display:grid;grid-template-columns:22px 1fr;gap:8px;font:17px/1.48 Georgia,serif}.verseNo{font:10px/2.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aaa096;text-align:right}.segmentHighlight{background:#fff2c9;box-shadow:inset 4px 0 #c38422}.verseHighlight>span:last-child{font-weight:600;color:#38260c}.readerOpen{overflow:hidden}
 @media(max-width:650px){.controls .zoomButtons{gap:7px}.readerPanel{top:auto;bottom:0;right:0;width:100%;height:min(92vh,900px);border-radius:18px 18px 0 0}.readerHeader{padding:14px 15px 9px}.readerHeader h2{font-size:21px}.readerMeta{padding:8px 13px;font-size:12px}.readerNav{padding:8px}.readerCantoBlock{padding:8px 12px 28px}.readerCantoBlock h3{font-size:24px}.stanza{padding-left:42px;margin-bottom:14px}.verse{font-size:16px}.tooltip{display:none}}
+</style>
+<style id="mobile-touch-performance-v1">
+@media (hover:none) and (pointer:coarse){
+  #svgwrap{height:clamp(490px,80vh,740px)!important;height:clamp(490px,80svh,740px)!important;touch-action:pan-y!important;overflow:hidden;contain:layout paint}
+  #chart,#chart *{touch-action:pan-y!important}
+  #svgwrap .axisScroller input{touch-action:none!important;height:24px}
+  #svgwrap .axisScroller{touch-action:none!important;height:24px;opacity:1}
+  #svgwrap .axisScrollerIdle{pointer-events:none;opacity:.3}
+  #svgwrap .axisScrollerX{bottom:0!important}
+  #chart .axisTitle{pointer-events:none}
+  #svgwrap .axisScrollerY{margin-left:5px}
+  #svgwrap .axisScroller input::-webkit-slider-thumb{height:16px;width:28px;margin-top:-7.5px}
+  #svgwrap .axisScroller input::-moz-range-thumb{height:16px;width:28px}
+  #svgwrap #swapAxes{touch-action:manipulation!important}
+  #raccordogram .raccordogramSvgWrap,#raccordogramSvg,#raccordogramSvg *{touch-action:pan-y!important;cursor:default!important}
+  #raccordogram .raccordogramNavZone{display:none!important}
+  #raccordogramSvg{transition:none!important}
+  #chart *,#raccordogramSvg *,#legend .item,#readerText .textFragment{transition:none!important;animation:none!important}
+  #chart .markerGroup,#chart .segmentGlyphSlice{filter:none!important}
+  #tooltip,.dataExportTooltip,#swapAxes::before,#swapAxes::after{display:none!important}
+  .settingsBackdrop,.infoBackdrop,.infoDrawerBackdrop,.readerBackdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #settingsDrawer:not(.open),#infoDrawer:not(.open){visibility:hidden;pointer-events:none!important}
+  #settingsDrawer.open,#infoDrawer.open{visibility:visible}
+  #svgwrap.mobilePinching #chart{pointer-events:none;will-change:transform}
+  #svgwrap.mobilePinching .axisScroller,#svgwrap.mobilePinching #swapAxes{visibility:hidden}
+  .mobileGraphTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:5px;color:#66717a;font-size:11px}
+  .mobileGraphTools button{min-height:32px;touch-action:manipulation;font-size:11px}
+}
+@media (hover:none) and (pointer:coarse) and (max-width:650px){
+  #chart .cantoAxisText{font-size:9px}
+  #chart .storyMainLabel{font-size:9px}
+  #chart .axisTitle{font-size:10px}
+}
 </style>
 <style id="visual-revision-v3">
 /* Revisione editoriale e data-visualization */
@@ -1621,8 +1656,10 @@ let activeResumeId=null;
 let currentReaderSegment=null;
 
 const charColor=name=>{const i=charIndex.get(name)??0;const h=(i*137.508+207)%360;return `hsl(${h.toFixed(1)} 58% 44%)`};
-const fmt=n=>new Intl.NumberFormat('it-IT').format(n);
-const fmtDec=(n,d=1)=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:d,minimumFractionDigits:0}).format(n);
+const mobileNumberFormat=new Map();
+function mobileFormat(d){const key=d==null?'default':d;if(!mobileNumberFormat.has(key))mobileNumberFormat.set(key,new Intl.NumberFormat('it-IT',d==null?undefined:{maximumFractionDigits:d,minimumFractionDigits:0}));return mobileNumberFormat.get(key)}
+const fmt=n=>(furiosoMobile()?mobileFormat():new Intl.NumberFormat('it-IT')).format(n);
+const fmtDec=(n,d=1)=>(furiosoMobile()?mobileFormat(d):new Intl.NumberFormat('it-IT',{maximumFractionDigits:d,minimumFractionDigits:0})).format(n);
 const MONTH_NAMES=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const CALENDAR_MONTH_APPROX_DAYS=365.2425/12; // usato solo come fallback/granularita grafica
 const CALENDAR_MONTH_LENGTHS=[31,28,31,30,31,30,31,31,30,31,30,31];
@@ -1714,12 +1751,20 @@ function updateSettingsCompact(){const root=document.getElementById('settingsCom
 function buildSummary(){updateSettingsCompact()}
 let stableChartViewport={W:0,H:0};
 function size(){
+  if(furiosoMobile()){
+    M.lNarr=62;M.lStory=128;M.r=18;M.t=12;M.b=112;
+  }else{M.lNarr=104;M.lStory=218;M.r=34;M.t=12;M.b=126}
   M.l=state.swapped?M.lNarr:M.lStory;
   const svg=document.getElementById('chart'),wrap=document.getElementById('svgwrap'),r=wrap.getBoundingClientRect();
   const measuredW=Math.round(Number(r.width)||0),measuredH=Math.round(Number(r.height)||0);
   /* Le misure di layout possono diventare temporaneamente 0 o molto piccole quando la
      pagina entra/esce dalla cache del browser o perde visibilita. Non devono mai
      sostituire una geometria valida gia acquisita. */
+  if(furiosoMobile()&&measuredW>=240&&measuredH>=240){
+    stableChartViewport={W:measuredW,H:measuredH};
+    svg.setAttribute('viewBox',`0 0 ${measuredW} ${measuredH}`);
+    return {svg,W:measuredW,H:measuredH,iw:measuredW-M.l-M.r,ih:measuredH-M.t-M.b};
+  }
   if(!document.hidden&&measuredW>=320&&measuredH>=240)stableChartViewport={W:measuredW,H:measuredH};
   const cssH=Math.round(parseFloat(getComputedStyle(wrap).height)||0);
   const W=Math.max(720,stableChartViewport.W||(measuredW>=320?measuredW:0)||720);
@@ -1764,7 +1809,7 @@ function storyCalendarTickLabel(v,step){
 function storyMainTicks(min,max){return (DATA.storyMainTicks||[]).filter(t=>Number.isFinite(t.value)&&t.value>=min-1e-8&&t.value<=max+1e-8).sort((a,b)=>a.value-b.value||String(a.id).localeCompare(String(b.id)))}
 function wrapStoryLabel(label,maxChars=34,maxLines=2){const full=String(label||'').trim(),words=full.split(/\s+/).filter(Boolean),lines=[];let cur='';for(const w of words){const next=cur?`${cur} ${w}`:w;if(next.length<=maxChars||!cur)cur=next;else{lines.push(cur);cur=w;if(lines.length>=maxLines-1)break}}if(cur&&lines.length<maxLines)lines.push(cur);const used=lines.join(' ');if(used.length<full.length&&lines.length)lines[lines.length-1]=lines[lines.length-1].replace(/[.…]*$/,'')+'…';return lines.slice(0,maxLines)}
 function storyLabelY(g,py,label,key,tooltipLabel=label){
-  const lines=wrapStoryLabel(label,38,2),truncated=lines.some(ln=>ln.endsWith('…'));
+  const lines=wrapStoryLabel(label,furiosoMobile()?22:38,2),truncated=lines.some(ln=>ln.endsWith('…'));
   const e=svgEl('text',{x:M.l-13,y:py-3,class:'storyMainLabel axisHoverTarget','text-anchor':'end','data-axis-key':key,'data-story-label':'1','data-full-label':tooltipLabel,'data-truncated':truncated?'true':'false'});
   lines.forEach((ln,i)=>{const t=svgEl('tspan',{x:M.l-13,dy:i?11:0});t.textContent=ln;e.append(t)});g.append(e);return e
 }
@@ -1773,8 +1818,17 @@ function storyLabelX(g,px,label,y,titleY,key,tooltipLabel=label){
   const lines=wrapStoryLabel(label,maxChars,3),truncated=lines.some(ln=>ln.endsWith('…')),e=svgEl('text',{x:px,y,class:'storyMainLabel storyMainLabelX axisHoverTarget','text-anchor':'end',transform:`rotate(-48 ${px} ${y})`,'data-axis-key':key,'data-story-label':'1','data-full-label':tooltipLabel,'data-truncated':truncated?'true':'false'});
   lines.forEach((ln,i)=>{const t=svgEl('tspan',{x:px,dy:i?11:0});t.textContent=ln;e.append(t)});g.append(e);return e
 }
-function storyReferenceHalfSpan(t,orientation){if(orientation==='y')return wrapStoryLabel(t.label,38).length>1?13:7;return 42}
+function storyReferenceHalfSpan(t,orientation){if(orientation==='y')return wrapStoryLabel(t.label,furiosoMobile()?22:38).length>1?13:7;return 42}
+let mobilePrioritySource=null,mobilePriorityCache=new Map();
 function storyReferencePriority(t){
+  if(!furiosoMobile())return originalStoryReferencePriority(t);
+  const source=window.__FURIOSO_RAW_SOURCE_DATA__;
+  if(source!==mobilePrioritySource){mobilePrioritySource=source;mobilePriorityCache.clear()}
+  const key=JSON.stringify([t?.id,t?.source,t?.priority]);
+  if(!mobilePriorityCache.has(key))mobilePriorityCache.set(key,originalStoryReferencePriority(t));
+  return mobilePriorityCache.get(key);
+}
+function originalStoryReferencePriority(t){
   const fallback=Number(t?.priority),raw=window.__FURIOSO_RAW_SOURCE_DATA__,id=String(t?.id||'');
   const groups=t?.source==='time'?['time']:t?.source==='narrative'?['narrative']:(id.startsWith('T_')?['time']:(id.startsWith('N_')?['narrative']:['time','narrative']));
   if(raw?.annotations)for(const group of groups){
@@ -1815,7 +1869,7 @@ function drawAxes(root,S,sc){const bg=svgEl('rect',{x:M.l,y:M.t,width:S.iw,heigh
  const gx=svgEl('g'),gy=svgEl('g');root.append(gx,gy);const xspan=sc.x1-sc.x0,storyZoom=storyZoomFactor(),showStoryCalendar=storyZoom>=1.35;
  if(sc.xKind==='narr'){
    const pxPerVerse=S.iw/Math.max(1e-9,xspan),showStanzas=pxPerVerse>=3.15,showVerses=pxPerVerse>=17,axisLabelY=M.t+S.ih+18;
-   for(const c of cantoTicks){if(c.end<sc.x0||c.start>sc.x1)continue;const key=`narr-c-${c.c}`;addNarrativeBand(key,c.start,c.end,'x');if(c.start>=sc.x0&&c.start<=sc.x1){const px=sc.sx(c.start);line(gx,px,M.t,px,M.t+S.ih,'cantoGrid axisHoverTarget axisGuide',{'data-axis-key':key})}if(!showStanzas){const labelX=Math.max(c.start,sc.x0)+Math.max(0,Math.min(c.end,sc.x1)-Math.max(c.start,sc.x0))/2;if(labelX>=sc.x0&&labelX<=sc.x1){const px=sc.sx(labelX);text(gx,px,axisLabelY,roman(c.c),'cantoAxisText axisHoverTarget','end',{transform:`rotate(-62 ${px} ${axisLabelY})`,'data-axis-key':key})}}}
+   for(const c of cantoTicks){if(c.end<sc.x0||c.start>sc.x1)continue;const key=`narr-c-${c.c}`;addNarrativeBand(key,c.start,c.end,'x');if(c.start>=sc.x0&&c.start<=sc.x1){const px=sc.sx(c.start);line(gx,px,M.t,px,M.t+S.ih,'cantoGrid axisHoverTarget axisGuide',{'data-axis-key':key})}if(!showStanzas&&(!furiosoMobile()||c.c===1||c.c===46||c.c%Math.max(1,Math.ceil(xspan/Math.max(1,S.iw/22)/Math.max(1,(FULL.n1-FULL.n0)/46)))===0)){const labelX=Math.max(c.start,sc.x0)+Math.max(0,Math.min(c.end,sc.x1)-Math.max(c.start,sc.x0))/2;if(labelX>=sc.x0&&labelX<=sc.x1){const px=sc.sx(labelX);text(gx,px,axisLabelY,roman(c.c),'cantoAxisText axisHoverTarget','end',{transform:`rotate(-62 ${px} ${axisLabelY})`,'data-axis-key':key})}}}
    if(showStanzas)for(const st of stanzaTicks){if(st.start<sc.x0||st.start>sc.x1)continue;const key=`narr-s-${st.c}-${st.o}`,px=sc.sx(st.start);addNarrativeBand(key,st.start,st.end,'x');line(gx,px,M.t,px,M.t+S.ih,'stanzaGrid axisHoverTarget axisGuide',{'data-axis-key':key});if(!showVerses)text(gx,px,axisLabelY,`${roman(st.c)} ${st.o}`,'stanzaAxisText axisHoverTarget','end',{transform:`rotate(-58 ${px} ${axisLabelY})`,'data-axis-key':key})}
    if(showVerses)for(const vt of verseTicks){if(vt.x<sc.x0||vt.x>sc.x1)continue;const key=`narr-v-${vt.c}-${vt.o}-${vt.v}`,px=sc.sx(vt.x);addNarrativeBand(key,vt.x,vt.x+1,'x');line(gx,px,M.t,px,M.t+S.ih,'verseGrid axisHoverTarget axisGuide',{'data-axis-key':key});line(gx,px,M.t+S.ih-5,px,M.t+S.ih+5,'verseTick axisHoverTarget',{'data-axis-key':key});text(gx,px,axisLabelY,`${roman(vt.c)} ${vt.o}, ${vt.v}`,'verseAxisText axisHoverTarget','end',{transform:`rotate(-58 ${px} ${axisLabelY})`,'data-axis-key':key})}
  }else{
@@ -1868,11 +1922,11 @@ const MIN_STORY_SPAN_DAYS=4;
 function clampView(v){const wrapWidth=document.getElementById('svgwrap')?.clientWidth||1100;const plotWidth=Math.max(360,wrapWidth-M.l-M.r);const maxPxPerVerse=64;const minN=Math.max(8,plotWidth/maxPxPerVerse),fullStorySpan=Math.max(1e-9,FULL.s1-FULL.s0),minS=Math.min(MIN_STORY_SPAN_DAYS,fullStorySpan);let ns=Math.max(minN,Math.min(FULL.n1-FULL.n0,v.n1-v.n0)),ss=Math.max(minS,Math.min(fullStorySpan,v.s1-v.s0));let n0=v.n0,n1=n0+ns,s0=v.s0,s1=s0+ss;if(n0<FULL.n0){n1+=FULL.n0-n0;n0=FULL.n0}if(n1>FULL.n1){n0-=n1-FULL.n1;n1=FULL.n1}if(s0<FULL.s0){s1+=FULL.s0-s0;s0=FULL.s0}if(s1>FULL.s1){s0-=s1-FULL.s1;s1=FULL.s1}return{n0,n1,s0,s1}}
 function zoomAt(factor,mode,cn=.5,cs=.5){const v=state.view,n={...v};if(mode==='both'||mode==='narr'){const span=(v.n1-v.n0)*factor,center=v.n0+(v.n1-v.n0)*cn;n.n0=center-span*cn;n.n1=n.n0+span}if(mode==='both'||mode==='story'){const span=(v.s1-v.s0)*factor,center=v.s0+(v.s1-v.s0)*cs;n.s0=center-span*cs;n.s1=n.s0+span}state.view=clampView(n);scheduleRender()}
 function fitSelection(){const r=filtered();if(!r.length){state.view={...FULL};render();return}let n0=Math.min(...r.map(d=>d.x0)),n1=Math.max(...r.map(d=>d.x1));const sb=r.map(displayStoryBounds),s0=Math.min(...sb.map(b=>b.start)),s1=Math.max(...sb.map(b=>b.end));const pn=Math.max(4,(n1-n0)*.05),ps=Math.max(.5,(s1-s0)*.06);state.view=clampView({n0:n0-pn,n1:n1+pn,s0:s0-ps,s1:s1+ps});render()}
-let raf=0,renderPendingWhileHidden=false;
+let raf=0,renderPendingWhileHidden=false,mobilePinchRenderPending=false,mobilePinchRenderActive=false;
 function scheduleRender(){
   if(document.hidden){renderPendingWhileHidden=true;return}
   if(raf)return;
-  raf=requestAnimationFrame(()=>{raf=0;if(document.hidden){renderPendingWhileHidden=true;return}renderPendingWhileHidden=false;render()})
+  raf=requestAnimationFrame(()=>{raf=0;if(document.hidden){renderPendingWhileHidden=true;mobilePinchRenderPending=false;return}renderPendingWhileHidden=false;mobilePinchRenderActive=furiosoMobile()&&mobilePinchRenderPending;mobilePinchRenderPending=false;try{render()}finally{mobilePinchRenderActive=false}})
 }
 function refreshVisibleLayout(){
   if(document.hidden)return;
@@ -1888,7 +1942,7 @@ function refreshVisibleLayout(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisibleLayout()});
 window.addEventListener('pageshow',refreshVisibleLayout);
-window.addEventListener('focus',refreshVisibleLayout);
+window.addEventListener('focus',e=>{if(!furiosoMobile())refreshVisibleLayout(e)});
 const wrap=document.getElementById('svgwrap');
 function syncChartCursor(e){
   if(!e||!wrap)return;
@@ -1978,7 +2032,7 @@ function setSettingsOpen(open){
   if(open){const scroller=settingsDrawer?.querySelector('.controls'),charList=settingsDrawer?.querySelector('.charlist');if(scroller){const previous=scroller.style.scrollBehavior;scroller.style.scrollBehavior='auto';scroller.scrollTop=0;scroller.style.scrollBehavior=previous;requestAnimationFrame(()=>{scroller.scrollTop=0})}if(charList)charList.scrollTop=0;settingsClose?.focus()}else settingsToggle?.focus({preventScroll:true})
 }
 settingsToggle?.addEventListener('click',()=>setSettingsOpen(!settingsDrawer.classList.contains('open')));settingsClose?.addEventListener('click',()=>setSettingsOpen(false));settingsBackdrop?.addEventListener('click',()=>setSettingsOpen(false));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&settingsDrawer?.classList.contains('open'))setSettingsOpen(false)});
-document.getElementById('charSearch').addEventListener('input',buildChars);document.getElementById('top6').addEventListener('click',()=>{state.selected=new Set(DATA.defaults);buildChars();buildLegend();fitSelection()});document.getElementById('allOn').addEventListener('click',()=>{state.selected=new Set(DATA.characters.map(x=>x.name));buildChars();buildLegend();state.view={...FULL};render()});document.getElementById('allOff').addEventListener('click',()=>{state.selected.clear();buildChars();buildLegend();render()});document.getElementById('showLines')?.addEventListener('change',e=>{state.lines=e.target.checked;render()});document.getElementById('showMicro')?.addEventListener('change',e=>{state.micro=e.target.checked;render()});document.getElementById('showResumes').addEventListener('change',()=>{syncResumesModeState();render()});document.getElementById('swapAxes').addEventListener('click',e=>{e.stopPropagation();state.swapped=!state.swapped;render()});document.getElementById('swapAxes').addEventListener('dblclick',e=>e.stopPropagation());window.addEventListener('resize',scheduleRender);window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('reader').hidden)closeReader()});
+document.getElementById('charSearch').addEventListener('input',buildChars);document.getElementById('top6').addEventListener('click',()=>{state.selected=new Set(DATA.defaults);buildChars();buildLegend();fitSelection()});document.getElementById('allOn').addEventListener('click',()=>{state.selected=new Set(DATA.characters.map(x=>x.name));buildChars();buildLegend();state.view={...FULL};render()});document.getElementById('allOff').addEventListener('click',()=>{state.selected.clear();buildChars();buildLegend();render()});document.getElementById('showLines')?.addEventListener('change',e=>{state.lines=e.target.checked;render()});document.getElementById('showMicro')?.addEventListener('change',e=>{state.micro=e.target.checked;render()});document.getElementById('showResumes').addEventListener('change',()=>{syncResumesModeState();render()});document.getElementById('swapAxes').addEventListener('click',e=>{e.stopPropagation();state.swapped=!state.swapped;render()});document.getElementById('swapAxes').addEventListener('dblclick',e=>e.stopPropagation());let mobileChartResizeW=wrap.clientWidth,mobileChartResizeH=wrap.clientHeight;window.addEventListener('resize',()=>{if(furiosoMobile()){const w=wrap.clientWidth,h=wrap.clientHeight;if(w===mobileChartResizeW&&h===mobileChartResizeH)return;mobileChartResizeW=w;mobileChartResizeH=h}scheduleRender()});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('reader').hidden)closeReader()});
 setupReader();buildChars();buildLegend();render();
 </script>
 <script id="interaction-revision-v3">
@@ -2184,7 +2238,8 @@ setupReader();buildChars();buildLegend();render();
   for(const scroller of document.querySelectorAll('.axisScroller')){
     const input=scroller.querySelector('input');if(!input)continue;
     scroller.addEventListener('pointerdown',e=>{if(!scroller.classList.contains('axisScrollerIdle'))return;e.preventDefault();e.stopImmediatePropagation();wrap.classList.remove('dragging');wrap.style.cursor='default'},true);
-    input.addEventListener('input',()=>panAxisFromScroller(input));
+    input.addEventListener('input',()=>{if(!furiosoMobile())panAxisFromScroller(input)});
+    input.addEventListener('change',()=>{if(furiosoMobile())panAxisFromScroller(input)});
     for(const ev of ['pointerdown','click','dblclick'])input.addEventListener(ev,e=>e.stopPropagation());
     input.addEventListener('wheel',e=>{if(scroller.id!=='axisScrollerX'||e.ctrlKey||Math.abs(e.deltaX)<=1)return;const r=document.getElementById('svgwrap').getBoundingClientRect();if(panHorizontalByPixels(e.deltaX,Math.max(1,r.width-M.l-M.r))){e.preventDefault();e.stopPropagation()}},{passive:false});
   }
@@ -2231,28 +2286,31 @@ setupReader();buildChars();buildLegend();render();
     // Tutte le fasce vengono ritagliate da un unico profilo arrotondato esterno:
     // nessun bordo o arrotondamento indipendente tra un personaggio e l'altro.
     const clipId=`segmentGlyphClip-${markerDomKey}`;
-    const clipPath=svgEl('clipPath',{id:clipId});
-    clipPath.append(svgEl('rect',{x:box.x,y:box.y,width:box.w,height:box.h,rx:box.rx,ry:box.rx}));
-    group.append(clipPath);
-    const sliceGroup=svgEl('g',{'clip-path':`url(#${clipId})`,class:'segmentGlyphSlices'});group.append(sliceGroup);
+    const needsClip=!furiosoMobile()||slices.length!==1;
+    if(needsClip){
+      const clipPath=svgEl('clipPath',{id:clipId});
+      clipPath.append(svgEl('rect',{x:box.x,y:box.y,width:box.w,height:box.h,rx:box.rx,ry:box.rx}));
+      group.append(clipPath);
+    }
+    const sliceGroup=svgEl('g',needsClip?{'clip-path':`url(#${clipId})`,class:'segmentGlyphSlices'}:{class:'segmentGlyphSlices'});group.append(sliceGroup);
     slices.forEach((slice,i)=>{
       const start=i/sliceCount,end=(i+1)/sliceCount;
       const attrs=splitAcrossX
         ?{x:box.x+box.w*start,y:box.y,width:box.w*(end-start),height:box.h}
         :{x:box.x,y:box.y+box.h*start,width:box.w,height:box.h*(end-start)};
-      sliceGroup.append(svgEl('rect',{...attrs,fill:slice.color,style:`--segment-base-color:${slice.color}`,class:'segmentGlyphRect segmentGlyphSlice'}));
+      sliceGroup.append(svgEl('rect',{...attrs,...(!needsClip?{rx:box.rx,ry:box.rx}:{}),fill:slice.color,style:`--segment-base-color:${slice.color}`,class:'segmentGlyphRect segmentGlyphSlice'}));
     });
     const ringClass=d.characters.length>1?'sharedRing':'singleRing';
     const hasTimeMinMax=Boolean(d.uncertain&&((Number.isFinite(d.storyPointMin)&&Number.isFinite(d.storyPointMax))||(Number.isFinite(d.timeStartMin)&&Number.isFinite(d.timeEndMin)&&Number.isFinite(d.timeStartMax)&&Number.isFinite(d.timeEndMax))||(Number.isFinite(d.durationMinDays)&&Number.isFinite(d.durationMaxDays))));
     group.append(svgEl('rect',{x:box.x,y:box.y,width:box.w,height:box.h,rx:box.rx,ry:box.rx,class:`segmentGlyphOutline ${ringClass}${d.uncertain?' uncertainRing':''}${hasTimeMinMax?' minMaxTimeRing':''}`}));
     const hit=svgEl('rect',{x:box.x-6,y:box.y-6,width:box.w+12,height:box.h+12,rx:Math.max(4,box.rx+3),ry:Math.max(4,box.rx+3),class:'markerHit segmentGlyphHit'});
-    hit.addEventListener('pointerdown',e=>{if(e.button===0)e.preventDefault();e.stopPropagation()});
+    if(!furiosoMobile())hit.addEventListener('pointerdown',e=>{if(e.button===0)e.preventDefault();e.stopPropagation()});
     /* L'hover non viene piu aperto/chiuso dai singoli marker: mouseenter/mouseleave
        possono perdersi o arrivare fuori ordine quando le hit-area SVG si sovrappongono.
        Il gestore unico v158, in fondo al file, decide quale tacca e davvero sotto il
        puntatore. Qui resta solo l'aggiornamento del tooltip se QUESTO marker e quello
        gia riconosciuto dal gestore centrale. */
-    hit.addEventListener('mousemove',e=>{
+    if(!furiosoMobile())hit.addEventListener('mousemove',e=>{
       if(!group.classList.contains('mainMarkerHover'))return;
       const t=document.getElementById('tooltip');if(t?.style.opacity!=='1')showTip(e,d);else moveTip(e)
     });
@@ -2459,6 +2517,7 @@ setupReader();buildChars();buildLegend();render();
   window.__furiosoSegmentTooltipContextHtml=segmentTooltipContextHtml;
   window.__furiosoPopulateSegmentTooltip=function(t,d){if(!t||!d)return;t.innerHTML=segmentTooltipHtml(d);window.__furiosoEnhanceContradictionTooltip?.(t,d)};
   showTip=function(ev,d){
+    if(furiosoMobile())return;
     const t=document.getElementById('tooltip');window.__furiosoPopulateSegmentTooltip(t,d);
     t.style.opacity=1;moveTip(ev);
   };
@@ -2470,7 +2529,7 @@ setupReader();buildChars();buildLegend();render();
     const visibleContext=context.filter(d=>{const day=displayStoryBounds(d);return d.x1>=state.view.n0&&d.x0<=state.view.n1&&day.end>=state.view.s0&&day.start<=state.view.s1});
     const contextLayer=svgEl('g',{'clip-path':'url(#clipPlot)',class:'contextLayer'});root.append(contextLayer);
     for(const d of visibleContext){const b=segmentGlyphBox(d,S,sc),selectedContext=Array.isArray(d.characters)&&d.characters.some(name=>state.selected.has(name));contextLayer.append(svgEl('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:Math.min(1.5,b.rx),ry:Math.min(1.5,b.rx),class:`contextTick ${selectedContext?'selectedCharacterContext':'unselectedCharacterContext'}`,'data-context-id':d.id}))}
-    if(!state.selected.size||!rows.length){text(root,M.l+S.iw/2,M.t+S.ih/2,'Seleziona uno o più personaggi per colorare i segmenti.','axisTitle');drawCrossOverlay(crossIds);return}
+    if(!state.selected.size||!rows.length){text(root,M.l+S.iw/2,M.t+S.ih/2,furiosoMobile()?'Seleziona i personaggi':'Seleziona uno o più personaggi per colorare i segmenti.','axisTitle');drawCrossOverlay(crossIds);return}
     const visible=rows.filter(d=>{const day=displayStoryBounds(d);return d.x1>=state.view.n0&&d.x0<=state.view.n1&&day.end>=state.view.s0&&day.start<=state.view.s1});const plot=svgEl('g',{'clip-path':'url(#clipPlot)'});root.append(plot);
     drawResumeLinks(plot,S,sc);const marks=svgEl('g',{class:'selectedMarks'});plot.append(marks);
     const storyZoom=storyZoomFactor();
@@ -3104,7 +3163,7 @@ function buildVisualizationData(raw, template){
     const timeout=setTimeout(()=>controller.abort(),REMOTE_REQUEST_TIMEOUT_MS);
     let response;
     try{
-      response=await fetch(`${REMOTE_DATA_URL}?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});
+      response=await fetch(furiosoMobile()?REMOTE_DATA_URL:`${REMOTE_DATA_URL}?t=${Date.now()}`,{cache:furiosoMobile()?'no-cache':'no-store',signal:controller.signal});
     }catch(err){
       clearTimeout(timeout);
       if(requestId!==remoteRequestSerial)return;
@@ -3131,6 +3190,7 @@ function buildVisualizationData(raw, template){
 
     try{
       const body=await response.text();
+      if(furiosoMobile()&&document.readyState==='loading'){await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));if(requestId!==remoteRequestSerial)return;}
       if(!body.trim())throw new Error('Il file orlando_furioso.json è vuoto.');
       let raw;try{raw=JSON.parse(body)}catch(e){throw new Error('Il file orlando_furioso.json non contiene JSON valido.')}
       window.__FURIOSO_RAW_SOURCE_DATA__=raw;
@@ -4448,7 +4508,7 @@ function buildVisualizationData(raw, template){
   function raccordLayoutMetrics({sankey=showSankey(),useCssTarget=true}={}){
     const wrap=panel.querySelector('.raccordogramSvgWrap'),rect=wrap.getBoundingClientRect(),measuredW=Math.round(Number(rect.width)||0);
     if(!document.hidden&&measuredW>=320)raccordStableWidth=measuredW;
-    const W=Math.max(720,raccordStableWidth||(measuredW>=320?measuredW:0)||720);
+    const W=furiosoMobile()?Math.max(240,measuredW||raccordStableWidth||document.getElementById('svgwrap')?.clientWidth||320):Math.max(720,raccordStableWidth||(measuredW>=320?measuredW:0)||720);
     const cssTarget=useCssTarget?parseFloat(getComputedStyle(wrap).getPropertyValue('--raccordogram-layout-height')):NaN;
     const targetH=Number.isFinite(cssTarget)&&cssTarget>0?cssTarget:raccordTargetHeight(sankey);
     /* Il Sankey richiede almeno 103 px per contenere entrambi gli assi. Usare il
@@ -4550,7 +4610,7 @@ function buildVisualizationData(raw, template){
     if(pinnedKey)hoverKey=null;
     const chart=document.getElementById('chart'),stableSelectionReflow=Boolean(pinnedKey||pinnedAdditionTitle),reflowToken=stableSelectionReflow?++structureSelectionReflowToken:0;
     if(stableSelectionReflow)chart?.classList.add('structureSelectionReflow');else chart?.classList.remove('structureSelectionReflow');
-    renderBeforeRaccordogram();renderRaccordogram();applyResumeSelectionState();applyCutSelectionState();applyBoiardoSelectionState();if(pinnedBoiardoId)restorePinnedBoiardoCrossFocus();renderAdditionBands();applyAdditionSelectionState();
+    renderBeforeRaccordogram();if(mobilePinchRenderActive&&showSankey()&&!overlayLayers()&&document.querySelector('#raccordogramSvg .sankeyLinks')){window.__furiosoApplyRaccordVisibleSegmentGate?.()}else renderRaccordogram();applyResumeSelectionState();applyCutSelectionState();applyBoiardoSelectionState();if(pinnedBoiardoId)restorePinnedBoiardoCrossFocus();renderAdditionBands();applyAdditionSelectionState();
     // Riapplica dopo il frame anche agli elementi appena ricreati durante zoom/pan continui.
     requestAnimationFrame(()=>{if(pinnedKey)applyResumeSelectionState();if(pinnedCutId)applyCutSelectionState();if(pinnedBoiardoId){renderBoiardoLineOverlay();applyBoiardoSelectionState();restorePinnedBoiardoCrossFocus()}if(pinnedAdditionTitle){renderAdditionBands();applyAdditionSelectionState()}if(stableSelectionReflow&&reflowToken===structureSelectionReflowToken)chart?.classList.remove('structureSelectionReflow')});
   };
@@ -4783,8 +4843,8 @@ function buildVisualizationData(raw, template){
   const refreshRaccordAfterVisibility=()=>{if(!document.hidden)syncRaccordSize()};
   document.addEventListener('visibilitychange',refreshRaccordAfterVisibility);
   window.addEventListener('pageshow',refreshRaccordAfterVisibility);
-  window.addEventListener('focus',refreshRaccordAfterVisibility);
-  window.addEventListener('resize',()=>{if(!document.hidden)syncRaccordSize()});
+  window.addEventListener('focus',()=>{if(!furiosoMobile())refreshRaccordAfterVisibility()});
+  window.addEventListener('resize',()=>{if(!document.hidden&&(!furiosoMobile()||!('ResizeObserver' in window)))syncRaccordSize()});
   /* Bridge pubblico per il tooltip delle linee di ricongiungimento nel grafico principale.
      Vive dentro il modulo, cosi usa gli stessi link e lo stesso stato di hover senza
      dipendere da simboli lessicali non visibili agli script successivi. */
@@ -7468,6 +7528,7 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
     return `${p.day} ${MONTH_NAMES[p.month-1]} (${sankeyRomanYear(p.year)})`;
   }
   function showSankeyTip(ev,d){
+    if(furiosoMobile())return;
     if(sankeyNarrativeTipSuppressed())return false;
     const t=document.getElementById('tooltip');if(!t)return false;
     const title=d?.title?`<span class="tipTitle">${esc(d.title)}</span>`:'';
@@ -7549,8 +7610,8 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   };
   function bindGroup(g,d){
     const inactive=()=>g.classList.contains('raccordZoomInactive')||g.classList.contains('characterSoloRaccordDim');
-    g.addEventListener('pointerdown',e=>{if(e.button===0&&!inactive()&&sankeyPointerAboveStoryAxis(g,e)){e.preventDefault();e.stopPropagation()}});
-    g.addEventListener('pointermove',e=>{
+    if(!furiosoMobile())g.addEventListener('pointerdown',e=>{if(e.button===0&&!inactive()&&sankeyPointerAboveStoryAxis(g,e)){e.preventDefault();e.stopPropagation()}});
+    if(!furiosoMobile())g.addEventListener('pointermove',e=>{
       if(inactive())return;
       if(sankeyHoverSuppressed()){if(hoverId)clearSankeyTransientHover();return}
       const suppressNarrativeTip=sankeyNarrativeTipSuppressed();
@@ -7568,12 +7629,12 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
       const t=document.getElementById('tooltip');if(t?.style.opacity!=='1'){showSankeyTip(e,d);return}
       if(!window.__furiosoMoveStructureTip?.(e,g))moveTip?.(e);
     });
-    g.addEventListener('mouseleave',()=>{
+    if(!furiosoMobile())g.addEventListener('mouseleave',()=>{
       if(hoverSource==='sankey'&&hoverId===d.id){hoverId=null;hoverSource=null;window.__furiosoSankeySegmentHover?.(null,false);applyState()}
       if(sankeyNarrativeTipSuppressed())hideSankeyNarrativeTipOnly();else hideTip?.()
     });
     g.addEventListener('focus',()=>{
-      if(inactive()||sankeyHoverSuppressed())return;
+      if((furiosoMobile()&&!g.matches(':focus-visible'))||inactive()||sankeyHoverSuppressed())return;
       if(pinnedId===d.id){if(sankeyNarrativeTipSuppressed()){hideSankeyNarrativeTipOnly();return}showSankeyTip(focusEventFor(g),d);return}
       hoverId=d.id;hoverSource='sankey';applyState();if(!pinnedId)window.__furiosoSankeySegmentHover?.(d.id,true);
       if(sankeyNarrativeTipSuppressed()){hideSankeyNarrativeTipOnly();return}
@@ -12178,7 +12239,7 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   }
 
   function scheduleValidation(){
-    if(validationPending)return;
+    if(furiosoMobile()||validationPending)return;
     validationPending=true;
     requestAnimationFrame(syncToRealPointerTarget);
   }
@@ -12812,6 +12873,7 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   }
 
   function scheduleRefresh(e){
+    if(furiosoMobile())return;
     remember(e);
     if(!e?.target?.closest?.(clickableSelector))return;
     const token=++refreshToken;
@@ -17480,6 +17542,83 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
       setTimeout(validate,200);
     }
   }
+})();
+</script>
+<script id="mobile-touch-performance-controller-v1">
+(() => {
+  'use strict';
+  if(!furiosoMobile())return;
+  const wrap=document.getElementById('svgwrap'),chart=document.getElementById('chart');
+  if(!wrap||!chart)return;
+  const upper=document.querySelector('#raccordogram .raccordogramSvgWrap');
+  const head=document.querySelector('.chartCard .chartHead');
+  const controls=document.createElement('div');controls.className='mobileGraphTools';
+  const hint=document.createElement('span');hint.textContent='Allarga o stringi due dita per lo zoom.';
+  const reset=document.createElement('button');reset.type='button';reset.textContent='Ripristina zoom';
+  reset.addEventListener('click',()=>{state.view=clampView({...FULL});scheduleRender()});
+  controls.append(hint,reset);head?.append(controls);
+  const interactiveControl=target=>target?.closest?.('.axisScroller,#swapAxes,button,input,select,textarea');
+  const graphTarget=target=>target?.closest?.('#svgwrap,#raccordogram .raccordogramSvgWrap');
+  let gesture=null,previewFrame=0,suppressUntil=0,activeTouch=null;
+  // The legacy handlers are designed for mouse panning. A touch pointer may still
+  // produce a normal click (tap); do not call preventDefault on single-touch events.
+  for(const name of ['pointerdown','pointermove','pointerup','pointercancel']){
+    window.addEventListener(name,e=>{
+      if(!furiosoMobile()||e.pointerType!=='touch'||!graphTarget(e.target)||interactiveControl(e.target))return;
+      e.stopImmediatePropagation();
+    },true);
+  }
+  // Browsers synthesize mouse hover after tapping. Do not run costly hover hit-tests
+  // or rebuild tooltips on devices without hover. Keep actual click/focus/change.
+  for(const name of ['mouseover','mouseout','mouseenter','mouseleave','mousemove','pointerover','pointerout','pointerenter','pointerleave']){
+    window.addEventListener(name,e=>{
+      if(!furiosoMobile())return;
+      if(e.target?.closest?.('#svgwrap,#raccordogram,.characterLegend,#readerText,#fig12-svg'))e.stopImmediatePropagation();
+    },true);
+  }
+  // The upper diagram remains selectable but does not capture scroll/zoom on touch.
+  upper?.addEventListener('wheel',e=>{if(furiosoMobile())e.stopImmediatePropagation()},{capture:true,passive:true});
+  function pair(touches){const a=touches[0],b=touches[1];return {distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}}
+  const unit=x=>Math.max(0,Math.min(1,x));
+  function startPinch(e){
+    if(gesture||e.touches.length!==2)return;
+    if(!Array.from(e.touches).every(t=>wrap.contains(t.target)&&!interactiveControl(t.target)))return;
+    if(e.cancelable)e.preventDefault();
+    const p=pair(e.touches),r=chart.getBoundingClientRect();
+    const fx=unit((p.x-r.left-M.l-PLOT_PADDING)/Math.max(1,r.width-M.l-M.r-PLOT_PADDING*2));
+    const fy=unit(1-(p.y-r.top-M.t-PLOT_PADDING)/Math.max(1,r.height-M.t-M.b-PLOT_PADDING*2));
+    gesture={start:p.distance,last:p.distance,x:p.x-r.left,y:p.y-r.top,cn:state.swapped?fy:fx,cs:state.swapped?fx:fy};
+    chart.style.transformOrigin=`${gesture.x}px ${gesture.y}px`;
+    wrap.classList.add('mobilePinching');
+  }
+  function updatePinch(e){
+    if(!gesture){if(e.touches.length===2)startPinch(e);return}
+    if(e.cancelable)e.preventDefault();
+    if(e.touches.length!==2)return;
+    gesture.last=pair(e.touches).distance;
+    if(!previewFrame)previewFrame=requestAnimationFrame(()=>{
+      previewFrame=0;if(!gesture)return;
+      // A compositor-only preview: the expensive SVG and its observers are untouched
+      // until the gesture is complete. The final state is computed by the original zoomAt.
+      const scale=Math.max(.35,Math.min(4,gesture.last/gesture.start));
+      chart.style.transform=`scale(${scale})`;
+    });
+  }
+  function finishPinch(e,cancelled=false){
+    if(!gesture||(!cancelled&&e.touches.length>=2))return;
+    const g=gesture;gesture=null;
+    if(previewFrame){cancelAnimationFrame(previewFrame);previewFrame=0}
+    chart.style.removeProperty('transform');chart.style.removeProperty('transform-origin');wrap.classList.remove('mobilePinching');
+    suppressUntil=performance.now()+400;
+    if(!cancelled&&Math.abs(g.last/g.start-1)>.025){mobilePinchRenderPending=true;zoomAt(g.start/g.last,'both',g.cn,g.cs)}
+  }
+  wrap.addEventListener('touchstart',e=>{if(!furiosoMobile())return;if(e.touches.length===1){const t=e.touches[0];activeTouch={id:t.identifier,x:t.clientX,y:t.clientY}}else startPinch(e)},{capture:true,passive:false});
+  wrap.addEventListener('touchmove',e=>{if(!furiosoMobile())return;if(gesture||e.touches.length===2){updatePinch(e);return}if(activeTouch&&e.touches.length===1){const t=e.touches[0];if(t.identifier===activeTouch.id&&Math.hypot(t.clientX-activeTouch.x,t.clientY-activeTouch.y)>12)suppressUntil=performance.now()+250}},{capture:true,passive:false});
+  wrap.addEventListener('touchend',e=>{finishPinch(e);if(!e.touches.length)activeTouch=null},{capture:true,passive:true});
+  wrap.addEventListener('touchcancel',e=>{finishPinch(e,true);activeTouch=null},{capture:true,passive:true});
+  window.addEventListener('click',e=>{if(furiosoMobile()&&graphTarget(e.target)&&!interactiveControl(e.target)&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+  // A double tap is not a desktop double click: use the explicit reset button.
+  window.addEventListener('dblclick',e=>{if(furiosoMobile()&&graphTarget(e.target)&&!interactiveControl(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
 })();
 </script>
 </body></html>
