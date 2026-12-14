@@ -1909,6 +1909,24 @@ if(window.__furiosoEditorialMobile){
 const EMPTY_DATA={characters:[],defaults:[],cantoSizes:{},sourceTimeSignatures:{},timeValues:{},timeFixedIds:[],stats:{segments:0,times:0,characters:0,rows:0,incomplete:0,contradictions:0},segments:[],narrativeCuts:[],boiardoReferences:[],contradictionReferences:[],edition1532:[],storyMainTicks:[],storyFull:{min:0,max:1,origin:0,originLabel:'Fuga di Angelica',monthDays:30.436875,monthMode:'calendar',yearDays:365.2425},narrativeUnits:{totalVerses:1},timelineAnchor:{id:'',label:'',calendarDate:null},poem:[],resumeLinks:0,timelineMethod:{unit:'giorno',monthDays:30.436875,monthMode:'calendar',yearDays:365.2425,note:''}};
 let DATA=EMPTY_DATA;
 window.__FURIOSO_RAW_SOURCE_DATA__=null;
+let graphDataReady=false,graphDataPhase='loading';
+function graphEmptyMessage(fallback){
+  if(!graphDataReady){
+    if(graphDataPhase==='connection-error')return 'Connessione a GitHub non disponibile. Nuovo tentativo automatico…';
+    if(graphDataPhase==='data-error')return 'Impossibile caricare i dati.';
+    return 'Dati in caricamento...';
+  }
+  if(!state.selected.size)return 'Seleziona uno o più personaggi dalle Impostazioni';
+  return fallback;
+}
+function graphEmptyText(root,x,y,fallback,cls){
+  return text(root,x,y,graphEmptyMessage(fallback),cls,'middle',{'data-graph-empty-message':fallback});
+}
+function setGraphDataPhase(phase){
+  if(graphDataReady||graphDataPhase===phase)return;
+  graphDataPhase=phase;
+  document.querySelectorAll('[data-graph-empty-message]').forEach(el=>{el.textContent=graphEmptyMessage(el.getAttribute('data-graph-empty-message'))});
+}
 const NS='http://www.w3.org/2000/svg';
 const M={l:218,lStory:218,lNarr:104,r:34,t:12,b:126};
 const PLOT_PADDING=10;
@@ -2186,7 +2204,7 @@ function resumeCurve(a,b){if(state.swapped){const my=(a.y+b.y)/2;return`M${a.x},
 function drawResumeLinks(plot,S,sc){if(!resumesModeSelected())return;const g=svgEl('g',{class:'resumeLinks'});plot.append(g);for(const target of DATA.segments){for(const fromId of target.resumeFromIds){const source=segById.get(fromId);if(!source)continue;const a=pointFor(source,S,sc),b=pointFor(target,S,sc);const grp=svgEl('g',{class:'resumeLinkGroup','data-from':fromId,'data-to':target.id});grp.append(svgEl('path',{d:resumeCurve(a,b),class:'resumeLink','marker-end':'url(#resumeArrow)'}));grp.append(svgEl('circle',{cx:a.x,cy:a.y,r:5.5,class:'resumeEndpoint'}));grp.append(svgEl('circle',{cx:b.x,cy:b.y,r:5.5,class:'resumeEndpoint'}));g.append(grp)}}}
 function activateResume(id){activeResumeId=id;let any=false;const related=new Set([id]);document.querySelectorAll('.resumeLinkGroup').forEach(g=>{const on=g.dataset.from===id||g.dataset.to===id;g.classList.toggle('active',on);if(on){any=true;related.add(g.dataset.from);related.add(g.dataset.to)}});document.querySelectorAll('.markerGroup').forEach(g=>{g.classList.toggle('resumeActive',related.has(g.dataset.segmentId)&&any);g.classList.toggle('resumeDim',any&&!related.has(g.dataset.segmentId))})}
 function clearResume(){activeResumeId=null;document.querySelectorAll('.resumeLinkGroup.active').forEach(g=>g.classList.remove('active'));document.querySelectorAll('.markerGroup').forEach(g=>g.classList.remove('resumeActive','resumeDim'))}
-function render(){const rows=filtered();buildSummary(rows);const S=size(),root=S.svg;root.innerHTML='';const sc=scales(S);drawAxes(root,S,sc);if(!state.selected.size||!rows.length){text(root,M.l+S.iw/2,M.t+S.ih/2,'Seleziona almeno un personaggio con dati visibili.','axisTitle');return}const visible=rows.filter(d=>d.x1>=state.view.n0&&d.x0<=state.view.n1&&d.storyEnd>=state.view.s0&&d.storyStart<=state.view.s1);const plot=svgEl('g',{'clip-path':'url(#clipPlot)'});root.append(plot);
+function render(){const rows=filtered();buildSummary(rows);const S=size(),root=S.svg;root.innerHTML='';const sc=scales(S);drawAxes(root,S,sc);if(!state.selected.size||!rows.length){graphEmptyText(root,M.l+S.iw/2,M.t+S.ih/2,'Nessun segmento narrativo corrispondente alla selezione.','axisTitle');return}const visible=rows.filter(d=>d.x1>=state.view.n0&&d.x0<=state.view.n1&&d.storyEnd>=state.view.s0&&d.storyStart<=state.view.s1);const plot=svgEl('g',{'clip-path':'url(#clipPlot)'});root.append(plot);
  const spans=svgEl('g',{class:'segmentSpans'});plot.append(spans);if(state.intervals){for(const d of visible){const p0=pointFor(d,S,sc,d.x0,d.storyDay),p1=pointFor(d,S,sc,d.x1,d.storyDay);if(Math.hypot(p1.x-p0.x,p1.y-p0.y)>1.2)line(spans,p0.x,p0.y,p1.x,p1.y,'interval');if(d.extent==='durativo'){const a=pointFor(d,S,sc,(d.x0+d.x1)/2,d.storyStart),b=pointFor(d,S,sc,(d.x0+d.x1)/2,d.storyEnd);line(spans,a.x,a.y,b.x,b.y,`durationBar${d.durationEstimated?' estimated':''}`);spans.append(svgEl('circle',{cx:b.x,cy:b.y,r:3.1,class:'durationEnd'}))}}}
  drawResumeLinks(plot,S,sc);const marks=svgEl('g');plot.append(marks);const storyZoom=storyZoomFactor();const r=Math.max(3.6,Math.min(6.4,4.4+Math.log2(Math.max(1,storyZoom))*.22));for(const d of visible)drawMarker(marks,d,pointFor(d,S,sc),r);if(activeResumeId)activateResume(activeResumeId);
  const narrZoom=(FULL.n1-FULL.n0)/(state.view.n1-state.view.n0);document.getElementById('zoomReadout').textContent=`zoom narrazione ×${narrZoom.toFixed(1)} · storia ×${storyZoom.toFixed(1)}`;{const status=document.getElementById('chartStatus');if(status&&!status.dataset.githubStatus)status.textContent=`${fmt(visible.length)} segmenti metricamente ancorati nell’area · mesi di calendario: 28/30/31 giorni`}syncSwapAxesButton(S)}
@@ -2801,11 +2819,12 @@ setupReader();buildChars();buildLegend();render();
     const visibleContext=context.filter(d=>{const day=displayStoryBounds(d);return d.x1>=state.view.n0&&d.x0<=state.view.n1&&day.end>=state.view.s0&&day.start<=state.view.s1});
     const contextLayer=svgEl('g',{'clip-path':'url(#clipPlot)',class:'contextLayer'});root.append(contextLayer);
     for(const d of visibleContext){const b=segmentGlyphBox(d,S,sc),selectedContext=Array.isArray(d.characters)&&d.characters.some(name=>state.selected.has(name));contextLayer.append(svgEl('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:Math.min(1.5,b.rx),ry:Math.min(1.5,b.rx),class:`contextTick ${selectedContext?'selectedCharacterContext':'unselectedCharacterContext'}`,'data-context-id':d.id}))}
-    if(!state.selected.size||!rows.length){text(root,M.l+S.iw/2,M.t+S.ih/2,furiosoMobile()?'Seleziona i personaggi':'Seleziona uno o più personaggi per colorare i segmenti.','axisTitle');drawCrossOverlay(crossIds);return}
+    if(!state.selected.size||!rows.length){graphEmptyText(root,M.l+S.iw/2,M.t+S.ih/2,'Nessun segmento narrativo corrispondente alla selezione.','axisTitle');drawCrossOverlay(crossIds);return}
     const visible=rows.filter(d=>{const day=displayStoryBounds(d);return d.x1>=state.view.n0&&d.x0<=state.view.n1&&day.end>=state.view.s0&&day.start<=state.view.s1});const plot=svgEl('g',{'clip-path':'url(#clipPlot)'});root.append(plot);
     drawResumeLinks(plot,S,sc);const marks=svgEl('g',{class:'selectedMarks'});plot.append(marks);
     const storyZoom=storyZoomFactor();
     for(const d of visible)drawMarker(marks,d,S,sc);
+    if(!visible.length)graphEmptyText(root,M.l+S.iw/2,M.t+S.ih/2,'Nessun segmento narrativo nella porzione visualizzata.','axisTitle');
     const narrZoom=(FULL.n1-FULL.n0)/(state.view.n1-state.view.n0);
     document.getElementById('zoomReadout').textContent=`narrazione ×${narrZoom.toFixed(1)} · storia ×${storyZoom.toFixed(1)}`;
     {const status=document.getElementById('chartStatus');if(status&&!status.dataset.githubStatus)status.textContent=''}
@@ -3382,6 +3401,7 @@ function buildVisualizationData(raw, template){
     const el=githubStatusElement();if(!el)return;
     el.textContent=message||'';
     if(kind)el.dataset.githubStatus=kind;else delete el.dataset.githubStatus;
+    if(kind==='loading'||kind==='connection-error'||kind==='data-error')setGraphDataPhase(kind);
   }
   function clearGithubStatus(kind=null){
     const el=githubStatusElement();if(!el)return;
@@ -3418,11 +3438,12 @@ function buildVisualizationData(raw, template){
     if(priorityById.size)DATA.storyMainTicks=(DATA.storyMainTicks||[]).map(t=>priorityById.has(String(t.id||''))?{...t,priority:priorityById.get(String(t.id||''))}:t);
     const dayBounds=(DATA.segments||[]).filter(d=>d.storyResolved).map(displayStoryBounds);if(dayBounds.length){const dayMin=Math.min(...dayBounds.map(b=>b.start)),dayMax=Math.max(...dayBounds.map(b=>b.end));DATA.storyFull={...DATA.storyFull,min:Math.min(Number(DATA.storyFull.min),dayMin-.35),max:Math.max(Number(DATA.storyFull.max),dayMax+.35)}}rebuildNarrativeAxis();FULL={n0:0,n1:DATA.narrativeUnits?.totalVerses||Math.max(1,narrativeAxis.length),s0:DATA.storyFull.min,s1:DATA.storyFull.max};charIndex=new Map(DATA.characters.map((d,i)=>[d.name,i]));segById=new Map(DATA.segments.map(d=>[d.id,d]));
     state.selected=new Set(DATA.defaults?.length?DATA.defaults:DATA.characters.slice(0,6).map(x=>x.name));legendFocus=null;state.legendFocusCharacter=null;state.order='lineare';state.uncertain=false;state.intervals=true;state.view={...FULL};
-    document.getElementById('charSearch').value='';resetDataCaches();refreshReaderSelector();buildChars();buildLegend();render();
+    document.getElementById('charSearch').value='';resetDataCaches();refreshReaderSelector();buildChars();buildLegend();graphDataReady=true;render();
   }
   async function loadRemoteVisualizationData({silent=false}={}){
     const requestId=++remoteRequestSerial;
     if(remoteRetryTimer){clearTimeout(remoteRetryTimer);remoteRetryTimer=null}
+    setGraphDataPhase('loading');
     if(!silent&&!githubConnectionFailed)setGithubStatus('Caricamento dati da GitHub…','loading');
 
     if(navigator.onLine===false){
@@ -4872,7 +4893,10 @@ function buildVisualizationData(raw, template){
       const detail=()=>restoreStatus();grp.addEventListener('mouseenter',detail);grp.addEventListener('focus',detail);grp.addEventListener('mouseleave',restoreStatus);grp.addEventListener('blur',restoreStatus);g.append(grp)
     }}
 
-    if(!allS.length&&!allR.length&&!allC.length&&!allB.length&&!allI.length&&!allE.length)text(root,left+iw/2,Math.max(24,base-28),'Nessun elemento della modalità selezionata è presente in questa porzione del poema.','raccordogramEmpty');
+    const hasRaccordData=Boolean(root.querySelector('.sankeyGroup,.raccordoArcGroup,.cutGroup,.boiardoGroup,.contradictionGroup,.edition1532Group'));
+    const emptyNotice=root.querySelector('.raccordogramEmpty');
+    if(hasRaccordData){emptyNotice?.remove()}
+    else if(!emptyNotice)graphEmptyText(root,left+iw/2,Math.max(24,base-28),'Nessun elemento del livello di analisi selezionato nella porzione visualizzata.','raccordogramEmpty');
     root.onclick=e=>{if(e.target===root||e.target.classList.contains('raccordogramBg')){if(showSankey())window.__furiosoClearSankeySelection?.();else if(showResumes()){hideTip();restoreStatus()}}};setLocalHighlight(hoverKey);applyResumeSelectionState();applyBoiardoSelectionState();applyAdditionSelectionState();window.__furiosoDecorateContradictionPoints?.();window.__furiosoApplyRaccordCharacterGate?.();window.__furiosoApplyRaccordVisibleSegmentGate?.();window.__furiosoApplySankeyState?.()
   }
 
@@ -5009,7 +5033,7 @@ function buildVisualizationData(raw, template){
     }else{
       const allE=visibleEditionEntries();count=allE.length;const g=svgEl('g',{class:'edition1532Links'});root.append(g);for(const d of allE){const a=Math.max(n0,Math.min(Number(d.x0),Number(d.x1))),b=Math.min(n1,Math.max(Number(d.x0),Number(d.x1)));if(!Number.isFinite(a)||!Number.isFinite(b)||b<a)continue;g.append(svgEl('line',{x1:sx(a),y1:base-6,x2:sx(b),y2:base-6,class:'edition1532Segment'}))}
     }
-    if(!count)text(root,left+iw/2,Math.max(24,base-28),'Nessun elemento della modalità selezionata è presente in questa porzione del poema.','raccordogramEmpty');
+    if(!root.querySelector('.sankeyGroup,.raccordoArcGroup,.cutDot,.boiardoTargetDot,.contradictionDot,.edition1532Segment,.raccordogramEmpty'))graphEmptyText(root,left+iw/2,Math.max(24,base-28),'Nessun elemento del livello di analisi selezionato nella porzione visualizzata.','raccordogramEmpty');
   }
   window.__furiosoRenderRaccordogramTilePreview=renderRaccordogramPreview;
   function prepareRaccordSwipe(direction){
@@ -8014,7 +8038,7 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
     if(poemPxPerVerse>=.70){let lastStanza=-1e9;for(const st of stanzaTicks){if(st.start<n0||st.start>n1)continue;const x=sx(st.start);line(axes,x,poemY-2.2,x,poemY+2.2,'sankeyStanzaTick');if(x-lastStanza>18&&poemLabelXs.every(cx=>Math.abs(cx-x)>15)){text(axes,x,poemY-7,String(st.o),'sankeyStanzaLabel');lastStanza=x}}}
     let lastStory=-1e9;const storyTarget=Math.max(6,Math.floor(iw/70));
     for(const v of visibleStoryTicks(storyDomain,storyU0,storyU1,storyTarget)){const x=ssRaw(v);if(x<left-1||x>left+iw+1)continue;line(axes,x,storyY-4,x,storyY+4,'sankeyAxisTick');const label=sankeyStoryDateLabel(v),needed=Math.max(56,label.length*4.6);if(x-lastStory>needed){text(axes,x,storyY+14,label,'sankeyTickLabel');lastStory=x}}
-    const rows=segmentRows().filter(d=>Math.max(Number(d.x0),Number(d.x1))>=n0&&Math.min(Number(d.x0),Number(d.x1))<=n1);if(!rows.length){text(target,left+iw/2,(poemY+storyY)/2,'Nessun segmento narrativo in questa porzione.','raccordogramEmpty');return}
+    const rows=segmentRows().filter(d=>Math.max(Number(d.x0),Number(d.x1))>=n0&&Math.min(Number(d.x0),Number(d.x1))<=n1);if(!rows.length){graphEmptyText(target,left+iw/2,(poemY+storyY)/2,'Nessun segmento narrativo nella porzione visualizzata.','raccordogramEmpty');return}
     const areas=[],thin=[];for(const d of rows){const extentVisible=state.durativeSegments!==false,hasNarrativeExtent=extentVisible&&Math.abs(Number(d.x1)-Number(d.x0))>1e-8,storyBounds=sankeyStoryBounds(d),hasStoryExtent=Boolean(storyBounds&&storyBounds.end>storyBounds.start+1e-8),useArea=hasNarrativeExtent||hasStoryExtent;(useArea?areas:thin).push(d)}
     areas.sort((a,b)=>Math.abs(Number(b.storyEnd)-Number(b.storyStart))-Math.abs(Number(a.storyEnd)-Number(a.storyStart))||Math.abs(Number(b.x1)-Number(b.x0))-Math.abs(Number(a.x1)-Number(a.x0)));thin.sort((a,b)=>String(a.id).localeCompare(String(b.id)));
     const layer=svgEl('g',{class:'sankeyLinks'});target.append(layer);
@@ -17785,7 +17809,7 @@ if(window.__furiosoEditorialMobile){
     spinner.className='infoVectorTileSpinner';
     spinner.setAttribute('aria-hidden','true');
     const message=document.createElement('span');
-    message.textContent='Caricamento della visualizzazione…';
+    message.textContent='Caricamento…';
     status.append(spinner,message);
     canvas.replaceChildren(status);
   }
