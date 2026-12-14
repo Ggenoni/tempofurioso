@@ -1015,7 +1015,7 @@ html.furiosoEditorialMobile .mobileEditorialTitlebar.isVisible .mobileEditorialT
 html.furiosoEditorialMobile .mobileEditorialTopActions{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
 html.furiosoEditorialMobile .mobileEditorialIndexButton{min-height:40px;padding:3px 7px}
 html.furiosoEditorialMobile .mobileEditorialFooterbar{min-height:var(--mobileFooterHeight);background:var(--editorialBarBackground);color:#dce7ee;justify-content:flex-start;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:none}
-html.furiosoEditorialMobile .mobileEditorialFooterbar[hidden]{display:none!important}
+html.furiosoEditorialMobile .mobileEditorialFooterbar[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
 html.furiosoEditorialMobile .mobileEditorialFooterCopy{font-size:10.3px;letter-spacing:.012em;text-align:left}
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection{scroll-margin-top:calc(var(--mobileTitleHeight) + 12px);padding:0 0 17px;margin:0 0 17px}
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection.mobileEditorialCollapsed{padding:0;margin:0;border-bottom:1px solid #d5dce0}
@@ -1032,7 +1032,7 @@ html.furiosoEditorialMobile body{display:flex;flex-direction:column;min-height:1
 html.furiosoEditorialMobile body>header,html.furiosoEditorialMobile body>.mobileEditorialTitlebar,html.furiosoEditorialMobile body>footer.projectFooter{flex-shrink:0}
 html.furiosoEditorialMobile body>main{flex:1 0 auto;width:100%;margin-inline:auto}
 html.furiosoEditorialMobile body>footer.projectFooter{margin-top:auto}
-html.furiosoEditorialMobile #infoDrawer .infoGuideContent,html.furiosoEditorialMobile #infoDrawer .infoGuideContent p,html.furiosoEditorialMobile #infoDrawer .infoGuideContent li,html.furiosoEditorialMobile #infoDrawer .infoGuideContent blockquote,html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{text-align:justify!important;hyphens:none;-webkit-hyphens:none}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent,html.furiosoEditorialMobile #infoDrawer .infoGuideContent p,html.furiosoEditorialMobile #infoDrawer .infoGuideContent li,html.furiosoEditorialMobile #infoDrawer .infoGuideContent blockquote,html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{text-align:left!important;hyphens:none;-webkit-hyphens:none}
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent h3,html.furiosoEditorialMobile #infoDrawer .infoGuideContent h4,html.furiosoEditorialMobile #infoDrawer .infoGuideContent h5{text-align:left!important}
 html.furiosoEditorialMobile .mobileEditorialTopActions{position:relative;align-self:stretch}
 html.furiosoEditorialMobile .mobileEditorialIndexButton::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px 2px}
@@ -1062,7 +1062,7 @@ html.furiosoEditorialMobile .projectFooter .projectFooterLogo{object-position:le
 html.furiosoEditorialMobile{--mobileTitleHeight:calc(65px + env(safe-area-inset-top,0px))}
 html.furiosoEditorialMobile body>main{padding-top:26px;padding-bottom:34px}
 html.furiosoEditorialMobile .mobileEditorialNotice{margin:0 0 16px;padding:12px 14px}
-html.furiosoEditorialMobile .mobileEditorialNotice p{text-align:justify}
+html.furiosoEditorialMobile .mobileEditorialNotice p{text-align:left}
 html.furiosoEditorialMobile body>header>.armorDecorLayer,
 html.furiosoEditorialMobile body>footer.projectFooter>.armorDecorLayer{display:none!important}
 html.furiosoEditorialMobile body>header{padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
@@ -1083,10 +1083,10 @@ html.furiosoEditorialMobile .mobileEditorialFriezeRows::before{top:0;background-
 html.furiosoEditorialMobile .mobileEditorialFriezeRows::after{bottom:0;background-image:var(--armor-frieze-bottom-v148)}
 html.furiosoEditorialMobile .mobileEditorialFrieze::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#122f49 0%,#173b58 55%,rgba(23,59,88,.95) 65%,rgba(23,59,88,.62) 80%,rgba(23,59,88,.12) 100%)}
 /* Final mobile spacing and compact navigation refinements. */
-html.furiosoEditorialMobile .mobileEditorialTitlebar{box-shadow:0 9px 0 var(--bg),0 10px 6px rgba(18,34,45,.08)}
-html.furiosoEditorialMobile .mobileEditorialFooterbar{box-shadow:0 -9px 0 var(--bg)}
-html.furiosoEditorialMobile #infoDrawer .infoGuideContent [id]{scroll-margin-top:calc(var(--mobileTitleHeight) + 20px)}
-html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection{scroll-margin-top:calc(var(--mobileTitleHeight) + 20px)}
+html.furiosoEditorialMobile .mobileEditorialTitlebar{box-shadow:0 2px 3px rgba(246,246,243,.74),0 3px 5px rgba(18,34,45,.08)}
+html.furiosoEditorialMobile .mobileEditorialFooterbar{box-shadow:0 -2px 3px rgba(246,246,243,.74),0 -3px 5px rgba(18,34,45,.08)}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent [id]{scroll-margin-top:calc(var(--mobileTitleHeight) + 8px)}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection{scroll-margin-top:calc(var(--mobileTitleHeight) + 8px)}
 html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 html.furiosoEditorialMobile .projectFooter .projectFooterLogos{width:100%;flex-wrap:wrap;justify-content:flex-start}
 html.furiosoEditorialMobile .projectFooter .projectFooterLogoDivider{display:none}
@@ -1098,6 +1098,13 @@ html.furiosoEditorialMobile .mobileEditorialExportButton{flex:none;display:inlin
 html.furiosoEditorialMobile .mobileEditorialExportButton:hover:not(:disabled),html.furiosoEditorialMobile .mobileEditorialExportButton:focus-visible{background:rgba(255,255,255,.13);color:#fff}
 html.furiosoEditorialMobile .mobileEditorialExportButton:disabled{opacity:.68;cursor:wait}
 html.furiosoEditorialMobile .mobileEditorialExportButton svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Mobile editorial prose: ragged right and Times New Roman. */
+html.furiosoEditorialMobile #infoDrawer .infoDrawerBody,
+html.furiosoEditorialMobile .mobileEditorialNotice p{font-family:"Times New Roman",Times,serif}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent p,
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent li,
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent blockquote,
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{font-family:"Times New Roman",Times,serif;text-align:left!important}
 </style>
 </head>
 <body>
@@ -1794,13 +1801,22 @@ if(window.__furiosoEditorialMobile){
   window.addEventListener('hashchange',revealHash);
   let chromeFrame=0;
   function updateChrome(){
-    chromeFrame=0;root.style.setProperty('--mobileTitleHeight',Math.ceil(titlebar.getBoundingClientRect().height)+'px');const headerGone=originalHeader.getBoundingClientRect().bottom<=0;titlebar.classList.toggle('isVisible',headerGone);if(!headerGone&&!indexMenu.hidden)setIndexOpen(false);
+    chromeFrame=0;
+    const titleHeight=titlebar.getBoundingClientRect().height;
+    root.style.setProperty('--mobileTitleHeight',Math.ceil(titleHeight)+'px');
+    const headerCompact=originalHeader.getBoundingClientRect().bottom<=titleHeight;
+    titlebar.classList.toggle('isVisible',headerCompact);
+    if(!headerCompact&&!indexMenu.hidden)setIndexOpen(false);
     const footer=document.querySelector('body > footer.projectFooter');
-    if(footer){const r=footer.getBoundingClientRect();footerbar.hidden=r.top<innerHeight&&r.bottom>0;}
+    if(footer){
+      const r=footer.getBoundingClientRect();
+      const visibleHeight=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+      footerbar.hidden=visibleHeight>=footerbar.getBoundingClientRect().height;
+    }
   }
   function scheduleChrome(){if(!chromeFrame)chromeFrame=requestAnimationFrame(updateChrome);}
   window.addEventListener('scroll',scheduleChrome,{passive:true});window.addEventListener('resize',scheduleChrome,{passive:true});
-  if('ResizeObserver' in window)new ResizeObserver(scheduleChrome).observe(guide);
+  if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleChrome);for(const element of [guide,originalHeader,titlebar,footerbar])observer.observe(element);document.addEventListener('DOMContentLoaded',()=>{const footer=document.querySelector('body > footer.projectFooter');if(footer)observer.observe(footer);},{once:true});}
   guide.querySelectorAll('.infoVectorTileButton img').forEach(img=>{img.loading='lazy';img.decoding='async';});
   // The footer is parsed after this block; wait until it exists before initial measurement.
   document.addEventListener('DOMContentLoaded',()=>{updateChrome();revealHash();},{once:true});
