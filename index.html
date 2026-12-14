@@ -131,39 +131,24 @@ label.top{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.
 .reader[hidden]{display:none}.reader{position:fixed;inset:0;z-index:100}.readerBackdrop{position:absolute;inset:0;background:rgba(20,25,30,.48);backdrop-filter:blur(2px)}.readerPanel{position:absolute;right:0;top:0;height:100%;width:min(620px,92vw);background:#fbfaf6;box-shadow:-16px 0 40px rgba(0,0,0,.22);display:grid;grid-template-rows:auto auto auto 1fr;overflow:hidden}.readerHeader{padding:18px 20px 11px;background:linear-gradient(135deg,#152f48,#315c78);color:#fff;display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.readerHeader h2{font:500 25px/1.1 Georgia,serif;margin:2px 0 0}.readerEyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.78}.readerClose{font-size:28px;line-height:1;width:40px;height:40px;padding:0;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff}.readerClose:hover{background:rgba(255,255,255,.2)}.readerMeta{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 18px;background:#e9e5db;border-bottom:1px solid #d3cec3;color:#51565b}.readerMeta b{color:#17324d}.readerNav{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:8px;align-items:end;padding:10px 14px;border-bottom:1px solid #d8d3c9;background:#fff}.readerNav label span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#686d73;margin-bottom:3px}.readerText{overflow:auto;padding:8px 0 70px;scroll-behavior:smooth}.readerCantoBlock{max-width:760px;margin:0 auto;padding:10px 24px 30px}.readerCantoBlock h3{font:500 28px Georgia,serif;color:#17324d;margin:8px 0 19px;border-bottom:1px solid #d8d3c9;padding-bottom:8px}.stanza{position:relative;margin:0 0 19px;padding:8px 10px 8px 50px;border-radius:8px}.stanzaNo{position:absolute;left:8px;top:10px;color:#8b8172;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}.verse{display:grid;grid-template-columns:22px 1fr;gap:8px;font:17px/1.48 Georgia,serif}.verseNo{font:10px/2.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aaa096;text-align:right}.segmentHighlight{background:#fff2c9;box-shadow:inset 4px 0 #c38422}.verseHighlight>span:last-child{font-weight:600;color:#38260c}.readerOpen{overflow:hidden}
 @media(max-width:650px){.controls .zoomButtons{gap:7px}.readerPanel{top:auto;bottom:0;right:0;width:100%;height:min(92vh,900px);border-radius:18px 18px 0 0}.readerHeader{padding:14px 15px 9px}.readerHeader h2{font-size:21px}.readerMeta{padding:8px 13px;font-size:12px}.readerNav{padding:8px}.readerCantoBlock{padding:8px 12px 28px}.readerCantoBlock h3{font-size:24px}.stanza{padding-left:42px;margin-bottom:14px}.verse{font-size:16px}.tooltip{display:none}}
 </style>
-<style id="mobile-touch-performance-v1">
-@media (hover:none) and (pointer:coarse){
-  #svgwrap{height:clamp(490px,80vh,740px)!important;height:clamp(490px,80svh,740px)!important;touch-action:pan-y!important;overflow:hidden;contain:layout paint}
-  #chart,#chart *{touch-action:pan-y!important}
-  #svgwrap .axisScroller input{touch-action:none!important;height:24px}
-  #svgwrap .axisScroller{touch-action:none!important;height:24px;opacity:1}
-  #svgwrap .axisScrollerIdle{pointer-events:none;opacity:.3}
-  #svgwrap .axisScrollerX{bottom:0!important}
-  #chart .axisTitle{pointer-events:none}
-  #svgwrap .axisScrollerY{margin-left:5px}
-  #svgwrap .axisScroller input::-webkit-slider-thumb{height:16px;width:28px;margin-top:-7.5px}
-  #svgwrap .axisScroller input::-moz-range-thumb{height:16px;width:28px}
-  #svgwrap #swapAxes{touch-action:manipulation!important}
-  #raccordogram .raccordogramSvgWrap,#raccordogramSvg,#raccordogramSvg *{touch-action:pan-y!important;cursor:default!important}
-  #raccordogram .raccordogramNavZone{display:none!important}
-  #raccordogramSvg{transition:none!important}
-  #chart *,#raccordogramSvg *,#legend .item,#readerText .textFragment{transition:none!important;animation:none!important}
-  #chart .markerGroup,#chart .segmentGlyphSlice{filter:none!important}
-  #tooltip,.dataExportTooltip,#swapAxes::before,#swapAxes::after{display:none!important}
-  .settingsBackdrop,.infoBackdrop,.infoDrawerBackdrop,.readerBackdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-  #settingsDrawer:not(.open),#infoDrawer:not(.open){visibility:hidden;pointer-events:none!important}
-  #settingsDrawer.open,#infoDrawer.open{visibility:visible}
-  #svgwrap.mobilePinching #chart{pointer-events:none;will-change:transform}
-  #svgwrap.mobilePinching .axisScroller,#svgwrap.mobilePinching #swapAxes{visibility:hidden}
-  .mobileGraphTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-top:5px;color:#66717a;font-size:11px}
-  .mobileGraphTools button{min-height:32px;touch-action:manipulation;font-size:11px}
-}
-@media (hover:none) and (pointer:coarse) and (max-width:650px){
-  #chart .cantoAxisText{font-size:9px}
-  #chart .storyMainLabel{font-size:9px}
-  #chart .axisTitle{font-size:10px}
-}
-</style>
+<script id="mobile-editorial-mode">
+(() => {
+  // The available layout width, not the device label, selects the presentation.
+  const compact=window.matchMedia('(max-width: 1024px)');
+  const editorial=compact.matches;
+  window.__furiosoEditorialMobile=editorial;
+  document.documentElement.classList.add(editorial?'furiosoEditorialMobile':'furiosoEditorialDesktop');
+  // The interactive markup is parsed only in desktop mode. Reparse only when
+  // the breakpoint is crossed, not on ordinary mobile browser-bar resizes.
+  let resizeTimer;
+  function onModeChange(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{if(compact.matches!==editorial)location.reload()},250);
+  }
+  if(compact.addEventListener)compact.addEventListener('change',onModeChange);
+  else if(compact.addListener)compact.addListener(onModeChange);
+})();
+</script>
 <style id="visual-revision-v3">
 /* Revisione editoriale e data-visualization */
 :root{
@@ -956,10 +941,173 @@ body > header .armorDecorRepeats::after,
 .projectFooter .projectFooterBottom{display:block;grid-column:auto;margin:0;padding:0;text-align:left;font-size:10.3px;letter-spacing:.012em;color:#dce7ee;text-shadow:0 1px 4px rgba(8,24,39,.55)}
 @media(max-width:650px){.projectFooter .projectFooterInner{align-items:center;gap:10px;min-height:0;padding:9px 10px 10px;background:linear-gradient(90deg,rgba(15,43,66,.20),rgba(15,43,66,.60))}.projectFooterLogos{width:100%;justify-content:center;gap:11px;flex-wrap:wrap}.projectFooterLogo--lettere{width:min(53vw,194px);max-height:37px}.projectFooterLogo--informatica{width:min(53vw,194px);height:auto;max-height:37px}.projectFooterLogo--islab{width:41px;height:41px}.projectFooter .projectFooterBottom{text-align:center;font-size:10px}}
 </style>
+<style id="mobile-editorial-layout">
+.mobileEditorialNotice{display:none}
+html.furiosoEditorialMobile{scroll-behavior:auto;overflow-x:clip}
+html.furiosoEditorialMobile body{min-width:0;overflow-x:clip}
+html.furiosoEditorialMobile main{max-width:1000px;padding:20px max(clamp(18px,4.8vw,48px),env(safe-area-inset-right)) 36px  max(clamp(18px,4.8vw,48px),env(safe-area-inset-left));margin:0 auto}
+html.furiosoEditorialMobile .mobileEditorialNotice{display:block;margin:0 0 27px;padding:13px 15px 14px;border:1px solid #d5e0e6;border-left:3px solid #6086a0;border-radius:4px;background:#eef3f6;color:#385163;font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html.furiosoEditorialMobile .mobileEditorialNotice h2{margin:0 0 5px;color:#173b58;font:600 14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html.furiosoEditorialMobile .mobileEditorialNotice p{margin:0}
+html.furiosoEditorialMobile #infoBackdrop,html.furiosoEditorialMobile #infoDrawer>.infoDrawerHeader{display:none!important}
+html.furiosoEditorialMobile #infoDrawer{position:static!important;inset:auto!important;display:block!important;visibility:visible!important;pointer-events:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;transform:none!important;transition:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:transparent!important;z-index:auto!important}
+html.furiosoEditorialMobile #infoDrawer .infoDrawerBody{padding:0!important;overflow:visible!important;min-height:0!important;max-height:none!important;overscroll-behavior:auto;scroll-behavior:auto;color:#313b42;font-size:16px;line-height:1.68}
+html.furiosoEditorialMobile #infoDrawer .infoGuideLayout{grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent{min-width:0;max-width:none;overflow-wrap:normal}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent [id]{scroll-margin-top:calc(var(--mobileTitleHeight) + 14px)}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent a{overflow-wrap:normal}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent figure{max-width:100%;margin-inline:0}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent figure>svg{display:block;max-width:100%;height:auto}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent img{max-width:100%}
+html.furiosoEditorialMobile .infoVectorTileDialogClose{min-height:36px;padding:5px 12px}
+html.furiosoEditorialMobile .infoVectorTileDialogCanvas>img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media(max-width:980px){
+  html.furiosoEditorialMobile #infoDrawer .infoGuideLayout{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media(max-width:650px){
+  html.furiosoEditorialMobile main{padding-top:16px;padding-bottom:27px}
+  html.furiosoEditorialMobile .mobileEditorialNotice{margin-bottom:20px}
+  html.furiosoEditorialMobile #infoDrawer .infoDrawerBody{font-size:15.5px;line-height:1.65}
+  html.furiosoEditorialMobile #infoDrawer .infoGuideLayout{gap:21px}
+  html.furiosoEditorialMobile #infoDrawer .infoVectorTileButton{width:min(106px,36%);margin-left:10px}
+  html.furiosoEditorialMobile .projectFooter .projectFooterLogos{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px}
+  html.furiosoEditorialMobile .projectFooterLogo--lettere,html.furiosoEditorialMobile .projectFooterLogo--informatica{width:min(42vw,194px);height:auto;max-height:37px}
+  html.furiosoEditorialMobile .projectFooterLogoDivider{display:none}
+  html.furiosoEditorialMobile .projectFooterLogo--islab{width:37px;height:37px}
+}
+html.furiosoEditorialMobile{--mobileTitleHeight:calc(40px + env(safe-area-inset-top,0px));--mobileFooterHeight:calc(40px + env(safe-area-inset-bottom,0px))}
+html.furiosoEditorialMobile body{padding-bottom:var(--mobileFooterHeight)}
+html.furiosoEditorialMobile .mobileEditorialTitlebar{position:fixed;inset:0 0 auto;z-index:65;min-height:var(--mobileTitleHeight);display:flex;align-items:center;justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 6px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(120deg,#122f49,#244c69);color:#fff;border-bottom:1px solid rgba(255,255,255,.15);box-shadow:0 2px 6px rgba(18,34,45,.13);visibility:hidden;pointer-events:none}
+html.furiosoEditorialMobile .mobileEditorialTitlebar.isVisible{visibility:visible;pointer-events:auto}
+html.furiosoEditorialMobile .mobileEditorialTitlebarTitle{font:500 clamp(15px,4.2vw,20px)/1.2 Georgia,serif;text-align:center;white-space:nowrap;max-width:100%}
+html.furiosoEditorialMobile .mobileEditorialFooterbar{position:fixed;inset:auto 0 0;z-index:65;min-height:var(--mobileFooterHeight);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px max(16px,env(safe-area-inset-right,0px)) calc(2px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:#173b58;color:#e3edf3;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 -2px 7px rgba(18,34,45,.12)}
+html.furiosoEditorialMobile .mobileEditorialFooterCopy{font:400 10.5px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-width:0}
+html.furiosoEditorialMobile .mobileEditorialIndexButton{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 7px;border:0;border-radius:4px;background:transparent;color:#fff;font:600 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:manipulation}
+html.furiosoEditorialMobile .mobileEditorialIndexButton:hover,html.furiosoEditorialMobile .mobileEditorialIndexButton:focus-visible{background:rgba(255,255,255,.13);color:#fff}
+html.furiosoEditorialMobile .mobileEditorialIndexButton svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+
+/* Defensive mobile-only gate, independent of the desktop markup being inert. */
+html.furiosoEditorialMobile body>main>:not(.mobileEditorialNotice):not(#infoDrawer):not(script):not(style),
+html.furiosoEditorialMobile body>#reader,
+html.furiosoEditorialMobile body>#tooltip,
+html.furiosoEditorialMobile body>.readerPinnedSnapshot{display:none!important}
+/* If an embedded viewer suppresses JavaScript, the guide is still readable on a narrow screen. */
+@media(max-width:1024px){
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) body>main>:not(.mobileEditorialNotice):not(#infoDrawer):not(script):not(style),
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) body>#reader,
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) body>#tooltip{display:none!important}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) .mobileEditorialNotice{display:block;margin:0 0 20px;padding:13px 15px;border:1px solid #d5e0e6;border-left:3px solid #6086a0;background:#eef3f6;color:#385163}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) main{padding:16px clamp(18px,4.8vw,48px) 28px}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer{position:static!important;inset:auto!important;display:block!important;visibility:visible!important;pointer-events:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:transparent!important;z-index:auto!important}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer>.infoDrawerHeader{display:none!important}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer .infoDrawerBody{padding:0!important;overflow:visible!important;max-height:none!important}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer .infoGuideLayout{grid-template-columns:minmax(0,1fr);gap:20px}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer .infoToc{position:static;max-height:none;overflow:visible}
+  html:not(.furiosoEditorialDesktop):not(.furiosoEditorialMobile) #infoDrawer .infoGuideContent{min-width:0;max-width:none;overflow-wrap:normal}
+}
+
+/* Editorial navigation, disclosure and compact chrome (small screens only). */
+html.furiosoEditorialMobile{--mobileTitleHeight:calc(48px + env(safe-area-inset-top,0px));--mobileFooterHeight:calc(32px + env(safe-area-inset-bottom,0px));--editorialBarBackground:linear-gradient(120deg,#122f49,#244c69)}
+html.furiosoEditorialMobile body{padding-bottom:0}
+html.furiosoEditorialMobile .mobileEditorialTitlebar{position:fixed;top:0;right:0;left:0;min-height:var(--mobileTitleHeight);visibility:hidden;pointer-events:none;justify-content:space-between;gap:6px;padding:calc(3px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 3px max(16px,env(safe-area-inset-left,0px));background:var(--editorialBarBackground)}
+html.furiosoEditorialMobile .mobileEditorialTitlebarTitle{flex:1 1 auto;min-width:0;font:500 clamp(13px,3.8vw,19px)/1.16 Georgia,serif;text-align:left;white-space:normal;visibility:hidden}
+html.furiosoEditorialMobile .mobileEditorialTitlebar.isVisible .mobileEditorialTitlebarTitle{visibility:visible}
+html.furiosoEditorialMobile .mobileEditorialTopActions{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
+html.furiosoEditorialMobile .mobileEditorialIndexButton{min-height:40px;padding:3px 7px}
+html.furiosoEditorialMobile .mobileEditorialFooterbar{min-height:var(--mobileFooterHeight);background:var(--editorialBarBackground);color:#dce7ee;justify-content:flex-start;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:none}
+html.furiosoEditorialMobile .mobileEditorialFooterbar[hidden]{display:none!important}
+html.furiosoEditorialMobile .mobileEditorialFooterCopy{font-size:10.3px;letter-spacing:.012em;text-align:left}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection{scroll-margin-top:calc(var(--mobileTitleHeight) + 12px);padding:0 0 17px;margin:0 0 17px}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection.mobileEditorialCollapsed{padding:0;margin:0;border-bottom:1px solid #d5dce0}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection.mobileEditorialCollapsed>:not(.mobileEditorialSectionHeading){display:none!important}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .mobileEditorialSectionHeading{margin:0!important;padding:0!important}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .mobileEditorialSectionButton{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;text-align:left;padding:17px 0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation;white-space:normal;box-shadow:none}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .mobileEditorialSectionButton:focus-visible{outline:2px solid #6086a0;outline-offset:2px}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .mobileEditorialSectionButton::after{content:'';flex:0 0 8px;width:8px;height:8px;border:solid #547085;border-width:0 1.5px 1.5px 0;transform:rotate(225deg);margin:4px 5px 0 0}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .mobileEditorialSectionButton[aria-expanded="false"]::after{transform:rotate(45deg);margin-top:-4px}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent .infoChapter>h3.mobileEditorialSectionHeading{font-size:clamp(19px,5.4vw,24px)}
+
+/* Mobile guide: footer at the document bottom, readable prose, anchored index. */
+html.furiosoEditorialMobile body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
+html.furiosoEditorialMobile body>header,html.furiosoEditorialMobile body>.mobileEditorialTitlebar,html.furiosoEditorialMobile body>footer.projectFooter{flex-shrink:0}
+html.furiosoEditorialMobile body>main{flex:1 0 auto;width:100%;margin-inline:auto}
+html.furiosoEditorialMobile body>footer.projectFooter{margin-top:auto}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent,html.furiosoEditorialMobile #infoDrawer .infoGuideContent p,html.furiosoEditorialMobile #infoDrawer .infoGuideContent li,html.furiosoEditorialMobile #infoDrawer .infoGuideContent blockquote,html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{text-align:justify!important;hyphens:none;-webkit-hyphens:none}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent h3,html.furiosoEditorialMobile #infoDrawer .infoGuideContent h4,html.furiosoEditorialMobile #infoDrawer .infoGuideContent h5{text-align:left!important}
+html.furiosoEditorialMobile .mobileEditorialTopActions{position:relative;align-self:stretch}
+html.furiosoEditorialMobile .mobileEditorialIndexButton::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px 2px}
+html.furiosoEditorialMobile .mobileEditorialIndexButton[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:5px}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu{position:absolute;top:100%;right:0;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - var(--mobileTitleHeight) - 16px);max-height:calc(100dvh - var(--mobileTitleHeight) - 16px);overflow:auto;overscroll-behavior:contain;border:1px solid #ccd5da;border-radius:0 0 7px 7px;background:#f8f8f5;color:#313b42;box-shadow:0 7px 18px rgba(18,34,45,.20);text-align:left;z-index:1}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu[hidden]{display:none!important}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc{position:static;max-height:none;overflow:visible;padding:12px 15px 15px;border:0;background:transparent;text-align:left}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc>ol,html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc .tocSub{columns:1}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc a{display:block;padding:5px 0;font-size:14px;line-height:1.3;touch-action:manipulation}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc .tocSub a{font-size:13px}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc .tocPart{margin:8px 0 2px}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc .tocSub li{margin:1px 0}
+/* Mobile editorial refinements: natural word boundaries, hidden chrome until scroll, left-aligned footer. */
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent,
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent *:not(svg):not(svg *),
+html.furiosoEditorialMobile .mobileEditorialNotice p,
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc a{
+  -webkit-hyphens:none!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important;
+}
+html.furiosoEditorialMobile .mobileEditorialTitlebar:not(.isVisible) .mobileEditorialTopActions{visibility:hidden;pointer-events:none}
+html.furiosoEditorialMobile .projectFooter .projectFooterInner{align-items:flex-start;text-align:left}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogos{justify-content:flex-start}
+html.furiosoEditorialMobile .projectFooter .projectFooterBottom{text-align:left}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogo{object-position:left center}
+
+/* Inline notice and two-line compact navigation, mobile only. */
+html.furiosoEditorialMobile{--mobileTitleHeight:calc(65px + env(safe-area-inset-top,0px))}
+html.furiosoEditorialMobile body>main{padding-top:26px;padding-bottom:34px}
+html.furiosoEditorialMobile .mobileEditorialNotice{margin:0 0 16px;padding:12px 14px}
+html.furiosoEditorialMobile .mobileEditorialNotice p{text-align:justify}
+html.furiosoEditorialMobile body>header>.armorDecorLayer,
+html.furiosoEditorialMobile body>footer.projectFooter>.armorDecorLayer{display:none!important}
+html.furiosoEditorialMobile body>header{padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+html.furiosoEditorialMobile .projectFooter .projectFooterInner{padding:12px max(18px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:none}
+html.furiosoEditorialMobile .mobileEditorialTitlebar{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:0;padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 5px max(18px,env(safe-area-inset-left,0px));isolation:isolate}
+html.furiosoEditorialMobile .mobileEditorialTitlebarTitle{flex:none;font:500 clamp(15px,4.2vw,20px)/1.2 Georgia,serif;position:relative;z-index:1}
+html.furiosoEditorialMobile .mobileEditorialTopActions{position:static;align-self:flex-start;margin-left:0;z-index:2}
+html.furiosoEditorialMobile .mobileEditorialIndexButton{min-height:30px;padding:2px 6px 2px 0}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu{top:100%;left:0;right:0;width:100%;max-width:none;box-sizing:border-box;border-radius:0 0 7px 7px}
+html.furiosoEditorialMobile .mobileEditorialFooterbar{isolation:isolate}
+html.furiosoEditorialMobile .mobileEditorialFooterCopy{position:relative;z-index:1}
+/* Reuse the original eight-image frieze, including its two staggered rows. */
+html.furiosoEditorialMobile .mobileEditorialFrieze{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#173b58}
+html.furiosoEditorialMobile .mobileEditorialFriezeRows{position:absolute;inset:-12% 0;filter:saturate(.68) contrast(.90) brightness(1.045);box-shadow:inset 0 0 0 9999px rgba(246,243,235,.055)}
+html.furiosoEditorialMobile .mobileEditorialFriezeRows::before,
+html.furiosoEditorialMobile .mobileEditorialFriezeRows::after{content:"";position:absolute;left:0;right:0;height:50%;background-repeat:repeat-x;background-size:auto 100%;background-position:0 center}
+html.furiosoEditorialMobile .mobileEditorialFriezeRows::before{top:0;background-image:var(--armor-frieze-top-v148)}
+html.furiosoEditorialMobile .mobileEditorialFriezeRows::after{bottom:0;background-image:var(--armor-frieze-bottom-v148)}
+html.furiosoEditorialMobile .mobileEditorialFrieze::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#122f49 0%,#173b58 55%,rgba(23,59,88,.95) 65%,rgba(23,59,88,.62) 80%,rgba(23,59,88,.12) 100%)}
+/* Final mobile spacing and compact navigation refinements. */
+html.furiosoEditorialMobile .mobileEditorialTitlebar{box-shadow:0 9px 0 var(--bg),0 10px 6px rgba(18,34,45,.08)}
+html.furiosoEditorialMobile .mobileEditorialFooterbar{box-shadow:0 -9px 0 var(--bg)}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent [id]{scroll-margin-top:calc(var(--mobileTitleHeight) + 20px)}
+html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditorialSection{scroll-margin-top:calc(var(--mobileTitleHeight) + 20px)}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogos{width:100%;flex-wrap:wrap;justify-content:flex-start}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogoDivider{display:none}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogos>a:last-child{flex:0 0 100%;display:flex;justify-content:flex-start;align-items:center}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogo--islab{object-position:left center}
+html.furiosoEditorialMobile .mobileEditorialFooterbar .mobileEditorialFrieze::after{background:linear-gradient(90deg,#122f49 0%,#173b58 42%,rgba(23,59,88,.95) 52%,rgba(23,59,88,.62) 70%,rgba(23,59,88,.12) 100%)}
+html.furiosoEditorialMobile .mobileEditorialTopActions{display:flex;align-items:center;gap:12px}
+html.furiosoEditorialMobile .mobileEditorialExportButton{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:2px 6px;border:0;border-radius:4px;background:transparent;color:#fff;font:600 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap;touch-action:manipulation}
+html.furiosoEditorialMobile .mobileEditorialExportButton:hover:not(:disabled),html.furiosoEditorialMobile .mobileEditorialExportButton:focus-visible{background:rgba(255,255,255,.13);color:#fff}
+html.furiosoEditorialMobile .mobileEditorialExportButton:disabled{opacity:.68;cursor:wait}
+html.furiosoEditorialMobile .mobileEditorialExportButton svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
 <header><span class="armorDecorLayer" aria-hidden="true"><span class="armorDecorRepeats" aria-hidden="true"></span><span class="armorDecorFullFrame" aria-hidden="true"></span></span><h1>Atlante cronologico del <em>Furioso</em></h1><p class="subtitle">Una mappa interattiva tra tempo della storia e ordine del racconto nell'<em>Orlando furioso</em></p></header>
 <main>
+<section class="mobileEditorialNotice" aria-labelledby="mobileEditorialNoticeTitle">
+  <h2 id="mobileEditorialNoticeTitle">Avvertenza</h2>
+  <p>Per accedere alle visualizzazioni interattive e usufruire di tutte le funzionalità del sito, si invita a consultare l’<em>Atlante</em> da computer. Su schermi di dimensioni ridotte sono disponibili unicamente la presentazione del progetto, riportata di seguito, e i dati della ricerca, scaricabili tramite il pulsante «Esporta dati».</p>
+</section>
+<script>if(window.__furiosoEditorialMobile)document.write('<template id="desktopSettingsMarkup">');</script>
 <div class="settingsBar">
 <button class="settingsToggle" id="settingsToggle" type="button" aria-controls="settingsDrawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 4.5h12M3 9h12M3 13.5h12M6 3v3M12 7.5v3M8 12v3"/></svg><span>Impostazioni</span></button>
 <div class="settingsCompact" id="settingsCompact" aria-live="polite"></div>
@@ -1004,6 +1152,9 @@ body > header .armorDecorRepeats::after,
 </div>
 </section>
 </aside>
+
+</template>
+<script>if(window.__furiosoEditorialMobile)document.getElementById("desktopSettingsMarkup")?.remove();</script>
 <div class="infoBackdrop" id="infoBackdrop" aria-hidden="true"></div>
 <style id="info-editorial-structure-v150">
 /* Soltanto il pannello Informazioni: gerarchia editoriale delle nuove parti. */
@@ -1577,10 +1728,91 @@ body > header .armorDecorRepeats::after,
     </div>
   </div>
 </aside>
-
-
+<script id="mobile-editorial-guide-init">
+if(window.__furiosoEditorialMobile){
+  const guide=document.getElementById('infoDrawer');
+  guide.removeAttribute('aria-hidden');
+  guide.setAttribute('aria-label','Guida alla lettura e all’interpretazione');
+  guide.removeAttribute('aria-labelledby');
+  guide.querySelector('.infoDrawerHeader')?.remove();
+  document.getElementById('infoBackdrop')?.remove();
+  const root=document.documentElement;
+  const originalHeader=document.querySelector('body > header');
+  const originalTitle=originalHeader.querySelector('h1');
+  const titlebar=document.createElement('div');
+  titlebar.className='mobileEditorialTitlebar';
+  const compactTitle=document.createElement('div');compactTitle.className='mobileEditorialTitlebarTitle';compactTitle.setAttribute('aria-hidden','true');
+  compactTitle.innerHTML=originalTitle.innerHTML;titlebar.append(compactTitle);
+  const actions=document.createElement('div');actions.className='mobileEditorialTopActions';
+  actions.innerHTML='<button class="mobileEditorialIndexButton" type="button" aria-controls="mobileEditorialIndexMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Indice</button>';
+  const mobileExport=document.createElement('button');mobileExport.id='mobileEditorialExportData';mobileExport.type='button';mobileExport.className='mobileEditorialExportButton';
+  mobileExport.innerHTML='<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 2.5v8.2M5.8 7.8 9 11l3.2-3.2M3 13.2v2.3h12v-2.3"/></svg><span>Esporta dati</span>';
+  actions.append(mobileExport);
+  titlebar.append(actions);originalHeader.after(titlebar);
+  const footerbar=document.createElement('div');footerbar.className='mobileEditorialFooterbar';
+  footerbar.innerHTML='<span class="mobileEditorialFooterCopy">© 2026 Università degli Studi di Milano</span>';
+  document.body.append(footerbar);
+  for(const bar of [titlebar,footerbar]){
+    const frieze=document.createElement('span');frieze.className='mobileEditorialFrieze';frieze.setAttribute('aria-hidden','true');
+    const rows=document.createElement('span');rows.className='mobileEditorialFriezeRows';frieze.append(rows);bar.prepend(frieze);
+  }
+  const indexButton=actions.querySelector('.mobileEditorialIndexButton');
+  const toc=guide.querySelector('.infoToc');
+  const indexMenu=document.createElement('div');indexMenu.id='mobileEditorialIndexMenu';indexMenu.className='mobileEditorialIndexMenu';indexMenu.hidden=true;
+  toc.querySelector('h3')?.remove();indexMenu.append(toc);actions.append(indexMenu);
+  function setIndexOpen(open){
+    indexMenu.hidden=!open;indexButton.setAttribute('aria-expanded',String(open));
+  }
+  indexButton.addEventListener('click',()=>setIndexOpen(indexMenu.hidden));
+  document.addEventListener('click',event=>{if(!indexMenu.hidden&&!indexMenu.contains(event.target)&&!indexButton.contains(event.target))setIndexOpen(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!indexMenu.hidden){event.preventDefault();setIndexOpen(false);indexButton.focus();}});
+  const sectionButtons=new Map();
+  function setSectionOpen(section,open){
+    const button=sectionButtons.get(section);if(!button)return;
+    section.classList.toggle('mobileEditorialCollapsed',!open);button.setAttribute('aria-expanded',String(open));
+  }
+  guide.querySelectorAll('.infoGuideContent section:not(.infoSubsection)').forEach(section=>{
+    const heading=Array.from(section.children).find(child=>/^H[34]$/.test(child.tagName));if(!heading)return;
+    const button=document.createElement('button');button.type='button';button.className='mobileEditorialSectionButton';
+    const label=document.createElement('span');while(heading.firstChild)label.append(heading.firstChild);button.append(label);
+    heading.classList.add('mobileEditorialSectionHeading');heading.append(button);section.classList.add('mobileEditorialSection');sectionButtons.set(section,button);setSectionOpen(section,false);
+    button.addEventListener('click',()=>{setSectionOpen(section,section.classList.contains('mobileEditorialCollapsed'));scheduleChrome();});
+  });
+  function revealTarget(target){
+    for(let section=target.closest('section.mobileEditorialSection');section;section=section.parentElement.closest('section.mobileEditorialSection'))setSectionOpen(section,true);
+    requestAnimationFrame(()=>{updateChrome();target.scrollIntoView({block:'start',behavior:'instant'});scheduleChrome();});
+  }
+  function followGuideLink(event){
+    const link=event.target.closest('a[href^="#info-"]');if(!link)return;
+    const target=document.getElementById(link.hash.slice(1));if(!target)return;
+    event.preventDefault();setIndexOpen(false);
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+    revealTarget(target);
+  }
+  toc.addEventListener('click',followGuideLink);guide.addEventListener('click',followGuideLink);
+  function revealHash(){const target=document.getElementById(location.hash.slice(1));if(target&&guide.contains(target))revealTarget(target);}
+  window.addEventListener('hashchange',revealHash);
+  let chromeFrame=0;
+  function updateChrome(){
+    chromeFrame=0;root.style.setProperty('--mobileTitleHeight',Math.ceil(titlebar.getBoundingClientRect().height)+'px');const headerGone=originalHeader.getBoundingClientRect().bottom<=0;titlebar.classList.toggle('isVisible',headerGone);if(!headerGone&&!indexMenu.hidden)setIndexOpen(false);
+    const footer=document.querySelector('body > footer.projectFooter');
+    if(footer){const r=footer.getBoundingClientRect();footerbar.hidden=r.top<innerHeight&&r.bottom>0;}
+  }
+  function scheduleChrome(){if(!chromeFrame)chromeFrame=requestAnimationFrame(updateChrome);}
+  window.addEventListener('scroll',scheduleChrome,{passive:true});window.addEventListener('resize',scheduleChrome,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(scheduleChrome).observe(guide);
+  guide.querySelectorAll('.infoVectorTileButton img').forEach(img=>{img.loading='lazy';img.decoding='async';});
+  // The footer is parsed after this block; wait until it exists before initial measurement.
+  document.addEventListener('DOMContentLoaded',()=>{updateChrome();revealHash();},{once:true});
+  updateChrome();
+}
+</script>
+<script>if(window.__furiosoEditorialMobile)document.write('<template id="desktopChartMarkup">');</script>
 <section class="chartCard"><div class="chartHead"><span class="zoomReadout chartZoomReadout" id="zoomReadout"></span><span id="chartStatus"></span></div><div class="svgwrap" id="svgwrap"><svg aria-label="Grafico unificato del tempo della storia e della narrazione" class="chart" id="chart" role="img"></svg><button aria-label="Ripristina orientamento degli assi" aria-pressed="true" class="swapAxesFloating" data-tooltip="inverti gli assi" id="swapAxes" title="inverti gli assi" type="button"><svg aria-hidden="true" class="swapAxesIcon" viewBox="0 0 24 24"><path class="swapAxisLine" d="M6.2 17.8H17.2"/><path class="swapAxisArrowFill" d="M19.2 17.8 16.2 15.95 16.2 19.65Z"/><path class="swapAxisLine" d="M6.2 17.8V6.8"/><path class="swapAxisArrowFill" d="M6.2 4.8 4.35 7.8 8.05 7.8Z"/></svg></button><div class="axisScroller axisScrollerX" id="axisScrollerX" hidden><input aria-label="Scorri l’asse orizzontale" max="1000" min="0" step="1" type="range"/></div><div class="axisScroller axisScrollerY" id="axisScrollerY" hidden><input aria-label="Scorri l’asse verticale" max="1000" min="0" step="1" type="range"/></div></div></section>
 <div class="legend characterLegend" id="legend"></div>
+
+</template>
+<script>if(window.__furiosoEditorialMobile)document.getElementById("desktopChartMarkup")?.remove();</script>
 
 </main>
 <footer class="projectFooter"><span class="armorDecorLayer" aria-hidden="true"><span class="armorDecorRepeats" aria-hidden="true"></span><span class="armorDecorFullFrame" aria-hidden="true"></span></span>
@@ -1613,6 +1845,7 @@ body > header .armorDecorRepeats::after,
   window.addEventListener('resize',positionFade,{passive:true});
 })();
 </script>
+<script>if(window.__furiosoEditorialMobile)document.write('<template id="desktopInteractiveApplication">');</script>
 <div class="tooltip" id="tooltip"></div>
 <div aria-hidden="true" class="reader" hidden="" id="reader">
 <div class="readerBackdrop" id="readerBackdrop"></div>
@@ -2032,7 +2265,7 @@ function setSettingsOpen(open){
   if(open){const scroller=settingsDrawer?.querySelector('.controls'),charList=settingsDrawer?.querySelector('.charlist');if(scroller){const previous=scroller.style.scrollBehavior;scroller.style.scrollBehavior='auto';scroller.scrollTop=0;scroller.style.scrollBehavior=previous;requestAnimationFrame(()=>{scroller.scrollTop=0})}if(charList)charList.scrollTop=0;settingsClose?.focus()}else settingsToggle?.focus({preventScroll:true})
 }
 settingsToggle?.addEventListener('click',()=>setSettingsOpen(!settingsDrawer.classList.contains('open')));settingsClose?.addEventListener('click',()=>setSettingsOpen(false));settingsBackdrop?.addEventListener('click',()=>setSettingsOpen(false));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&settingsDrawer?.classList.contains('open'))setSettingsOpen(false)});
-document.getElementById('charSearch').addEventListener('input',buildChars);document.getElementById('top6').addEventListener('click',()=>{state.selected=new Set(DATA.defaults);buildChars();buildLegend();fitSelection()});document.getElementById('allOn').addEventListener('click',()=>{state.selected=new Set(DATA.characters.map(x=>x.name));buildChars();buildLegend();state.view={...FULL};render()});document.getElementById('allOff').addEventListener('click',()=>{state.selected.clear();buildChars();buildLegend();render()});document.getElementById('showLines')?.addEventListener('change',e=>{state.lines=e.target.checked;render()});document.getElementById('showMicro')?.addEventListener('change',e=>{state.micro=e.target.checked;render()});document.getElementById('showResumes').addEventListener('change',()=>{syncResumesModeState();render()});document.getElementById('swapAxes').addEventListener('click',e=>{e.stopPropagation();state.swapped=!state.swapped;render()});document.getElementById('swapAxes').addEventListener('dblclick',e=>e.stopPropagation());let mobileChartResizeW=wrap.clientWidth,mobileChartResizeH=wrap.clientHeight;window.addEventListener('resize',()=>{if(furiosoMobile()){const w=wrap.clientWidth,h=wrap.clientHeight;if(w===mobileChartResizeW&&h===mobileChartResizeH)return;mobileChartResizeW=w;mobileChartResizeH=h}scheduleRender()});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('reader').hidden)closeReader()});
+document.getElementById('charSearch').addEventListener('input',buildChars);document.getElementById('top6').addEventListener('click',()=>{state.selected=new Set(DATA.defaults);buildChars();buildLegend();fitSelection()});document.getElementById('allOn').addEventListener('click',()=>{state.selected=new Set(DATA.characters.map(x=>x.name));buildChars();buildLegend();state.view={...FULL};render()});document.getElementById('allOff').addEventListener('click',()=>{state.selected.clear();buildChars();buildLegend();render()});document.getElementById('showLines')?.addEventListener('change',e=>{state.lines=e.target.checked;render()});document.getElementById('showMicro')?.addEventListener('change',e=>{state.micro=e.target.checked;render()});document.getElementById('showResumes').addEventListener('change',()=>{syncResumesModeState();render()});document.getElementById('swapAxes').addEventListener('click',e=>{e.stopPropagation();if(furiosoMobile())return;state.swapped=!state.swapped;render()});document.getElementById('swapAxes').addEventListener('dblclick',e=>e.stopPropagation());let mobileChartResizeW=wrap.clientWidth,mobileChartResizeH=wrap.clientHeight;window.addEventListener('resize',()=>{if(furiosoMobile()){const w=wrap.clientWidth,h=wrap.clientHeight;if(w===mobileChartResizeW&&h===mobileChartResizeH)return;mobileChartResizeW=w;mobileChartResizeH=h}scheduleRender()});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('reader').hidden)closeReader()});
 setupReader();buildChars();buildLegend();render();
 </script>
 <script id="interaction-revision-v3">
@@ -5242,7 +5475,7 @@ function buildVisualizationData(raw, template){
       document.body.append(measureRoot);
       let widest=0;for(const ruler of rulers)widest=Math.max(widest,ruler.getBoundingClientRect().width);
       measureRoot.remove();
-      const target=Math.min(available,Math.ceil(widest+3));
+      const target=furiosoMobile()?Math.ceil(widest+5):Math.min(available,Math.ceil(widest+3));
       block.style.setProperty('--reader-text-column-width',`${Math.max(1,target)}px`);
     }
   }
@@ -5256,7 +5489,7 @@ function buildVisualizationData(raw, template){
       const ref=stack.dataset.threadAnchorRef,anchor=body.querySelector(`[data-thread-anchor="${CSS.escape(ref)}"]`);if(!anchor)continue;
       const parent=stack.parentElement;if(!parent)continue;
       const pr=parent.getBoundingClientRect(),ar=anchor.getBoundingClientRect(),css=getComputedStyle(parent.closest('.readerCantoBlock')||parent),gap=parseFloat(css.getPropertyValue('--reader-cue-gap'))||10,width=stack.getBoundingClientRect().width;
-      const desired=stack.classList.contains('threadIncoming')?-gap-width-48:pr.width+gap,minX=bodyRect.left+safe-pr.left,maxX=bodyRect.right-safe-pr.left-width,x=Math.max(minX,Math.min(maxX,desired));
+      const desired=stack.classList.contains('threadIncoming')?-gap-width-48:pr.width+gap,minX=bodyRect.left+safe-pr.left,maxX=bodyRect.right-safe-pr.left-width,x=furiosoMobile()?desired:Math.max(minX,Math.min(maxX,desired));
       placements.push({stack,top:Math.max(0,ar.top-pr.top),x});
     }
     for(const item of placements){item.stack.style.top=`${item.top}px`;item.stack.style.left=`${item.x}px`;item.stack.style.right='auto'}
@@ -15135,6 +15368,74 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
 <!-- v219: ombra giornaliera per le tick della storia e priorita visiva degli assi evidenziati sulle ellissi. -->
 
 
+
+</template>
+<script>
+if(window.__furiosoEditorialMobile){
+  const inactive=document.getElementById('desktopInteractiveApplication');
+  if(inactive){
+    const sharedStyles=document.createDocumentFragment();
+    inactive.content.querySelectorAll('style').forEach(style=>sharedStyles.append(style));
+    // Keep references to the original pure calculation and export routines. They remain
+    // inert until an explicit download; no desktop interface or fetch runs on entry.
+    const mobileExport=document.getElementById('mobileEditorialExportData');
+    const modelSource=Array.from(inactive.content.querySelectorAll('script')).find(el=>el.textContent.includes('const EMPTY_DATA='));
+    const chronologySource=inactive.content.querySelector('#interaction-revision-v3');
+    const exporterSource=inactive.content.querySelector('#data-export-v94-script');
+    // Detach only these three inert scripts so the rest of the template can be collected.
+    modelSource?.remove();chronologySource?.remove();exporterSource?.remove();
+    if(mobileExport){
+      const label=mobileExport.querySelector('span');
+      let makeExport=null;
+      function sliceSource(source,first,last){
+        const a=source.indexOf(first),b=source.indexOf(last,a+first.length);
+        if(a<0||b<0)throw new Error('Moduli di esportazione non disponibili.');
+        return source.slice(a,b);
+      }
+      function installExport(){
+        if(makeExport)return makeExport;
+        if(!modelSource||!chronologySource||!exporterSource)throw new Error('Moduli di esportazione non disponibili.');
+        const model=modelSource.textContent,chronology=chronologySource.textContent,exporter=exporterSource.textContent;
+        // Use the very same source routines as desktop, including the calendar solver,
+        // the filtering of resolved segments and the original PDF/Excel/ZIP bytes.
+        const setup=sliceSource(model,'const EMPTY_DATA=','window.__FURIOSO_RAW_SOURCE_DATA__=null;');
+        const calendar=sliceSource(model,'const CALENDAR_MONTH_APPROX_DAYS=','function calendarMonthBoundaries');
+        const bounds=sliceSource(model,'function displayStoryBounds','function microJitter');
+        const build=sliceSource(chronology,'function buildVisualizationData','  window.__furiosoTileReaderPoem');
+        const helpers=sliceSource(exporter,'  const asArray=',"  button.addEventListener('click',async()=>{");
+        const download=sliceSource(exporter,'      const {timeHeaders,timeRows,cutHeaders,cutRows,narrativeHeaders,narrativeRows}=exportRows(raw);',"    }catch(err){console.error('Errore durante l’esportazione Excel:'");
+        const executable=document.createElement('script');
+        executable.textContent="window.__furiosoEditorialMakeZip=async function(raw){'use strict';\n"+setup+"\nconst state={durativeSegments:true};\n"+calendar+bounds+"\n"+build+"\nDATA=buildVisualizationData(raw,EMPTY_DATA);\n"+helpers+download+"\n};";
+        document.body.append(executable);executable.remove();
+        makeExport=window.__furiosoEditorialMakeZip;delete window.__furiosoEditorialMakeZip;
+        if(typeof makeExport!=='function')throw new Error('Impossibile inizializzare l’esportazione.');
+        return makeExport;
+      }
+      mobileExport.addEventListener('click',async()=>{
+        if(mobileExport.disabled)return;
+        mobileExport.disabled=true;mobileExport.setAttribute('aria-busy','true');label.textContent='Esportazione…';
+        let timeout;
+        try{
+          const remoteURL=chronologySource?.textContent.match(/const REMOTE_DATA_URL='([^']+)'/u)?.[1];
+          if(!remoteURL)throw new Error('Indirizzo del corpus non disponibile.');
+          const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),30000);
+          const response=await fetch(remoteURL,{cache:'no-cache',signal:controller.signal});
+          if(!response.ok)throw new Error('HTTP '+response.status);
+          const raw=await response.json();clearTimeout(timeout);
+          await installExport()(raw);
+        }catch(error){
+          console.error('Errore durante l’esportazione dei dati:',error);
+          window.alert('Impossibile esportare i dati. Verificare la connessione e riprovare.');
+        }finally{
+          clearTimeout(timeout);mobileExport.disabled=false;mobileExport.removeAttribute('aria-busy');label.textContent='Esporta dati';
+        }
+      });
+    }
+    inactive.before(sharedStyles);
+    inactive.remove();
+  }
+}
+</script>
 <style id="info-exact-snapshot-css-parity">
 
 .infoExactPreview .resumeLinkGroup{transition:none!important;}
@@ -17363,10 +17664,12 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   }
   // Include lo scroll inerziale, il trackpad, il trascinamento della scrollbar
   // e la navigazione da tastiera; gli eventi sono tutti passivi.
+  if(!window.__furiosoEditorialMobile){
   infoBody?.addEventListener('scroll',notePanelActivity,{passive:true});
   infoBody?.addEventListener('wheel',notePanelActivity,{passive:true});
   infoBody?.addEventListener('touchmove',notePanelActivity,{passive:true});
   infoBody?.addEventListener('keydown',notePanelActivity,{passive:true});
+  }
   function graphIsBeingUsed(){
     const tip=document.getElementById('tooltip');
     const tooltipIsOpen=tip&&Number.parseFloat(getComputedStyle(tip).opacity)>0.05;
@@ -17403,10 +17706,12 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   // Un unico rilevamento economico dell'attivita' del visitatore: non viene
   // svolto alcun lavoro SVG durante movimento, scroll, zoom o digitazione.
   function noteMainActivity(){lastMainActivity=performance.now()}
+  if(!window.__furiosoEditorialMobile){
   document.addEventListener('pointermove',noteMainActivity,{passive:true});
   document.addEventListener('wheel',noteMainActivity,{passive:true});
   document.addEventListener('keydown',noteMainActivity,{passive:true});
   document.addEventListener('pointerdown',noteMainActivity,{passive:true});
+  }
   close?.addEventListener('click',()=>dialog.close());
   // Anche l'SVG ingrandito non deve restare nascosto nel DOM dopo la chiusura.
   dialog.addEventListener('close',()=>{previewOpenSerial++;currentPreviewKey=null;canvas.replaceChildren()});
@@ -17478,9 +17783,13 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
     }).catch(err=>{
       if(serial===previewOpenSerial&&dialog.open){
         canvas.replaceChildren();
-        const error=document.createElement('p');
-        error.textContent='Impossibile aprire l’anteprima.';
-        canvas.append(error);
+        const fallback=window.__furiosoEditorialMobile&&button.querySelector('img');
+        if(fallback){const img=fallback.cloneNode();img.loading='eager';canvas.append(img)}
+        else{
+          const error=document.createElement('p');
+          error.textContent='Impossibile aprire l’anteprima.';
+          canvas.append(error);
+        }
       }
       console.warn('Anteprima vettoriale:',err);
     });
@@ -17488,6 +17797,7 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   dialog.addEventListener('click',ev=>{if(ev.target!==dialog)return;const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()});
   // Le miniature salvate sono ripristinate fuori dal DOM prima della prima apertura:
   // il pannello puo' mostrarle immediatamente, anche scorrendo rapidamente.
+  if(window.__furiosoEditorialMobile)return;
   const storedTilesReady=Promise.resolve();
   storedTilesReady.then(()=>{
     if(infoIsOpen())restoreTiles();
@@ -17544,81 +17854,9 @@ window.__furiosoBeforeSettingsClose=()=>{window.__furiosoAutoApplyPoemFilter?.()
   }
 })();
 </script>
-<script id="mobile-touch-performance-controller-v1">
-(() => {
-  'use strict';
-  if(!furiosoMobile())return;
-  const wrap=document.getElementById('svgwrap'),chart=document.getElementById('chart');
-  if(!wrap||!chart)return;
-  const upper=document.querySelector('#raccordogram .raccordogramSvgWrap');
-  const head=document.querySelector('.chartCard .chartHead');
-  const controls=document.createElement('div');controls.className='mobileGraphTools';
-  const hint=document.createElement('span');hint.textContent='Allarga o stringi due dita per lo zoom.';
-  const reset=document.createElement('button');reset.type='button';reset.textContent='Ripristina zoom';
-  reset.addEventListener('click',()=>{state.view=clampView({...FULL});scheduleRender()});
-  controls.append(hint,reset);head?.append(controls);
-  const interactiveControl=target=>target?.closest?.('.axisScroller,#swapAxes,button,input,select,textarea');
-  const graphTarget=target=>target?.closest?.('#svgwrap,#raccordogram .raccordogramSvgWrap');
-  let gesture=null,previewFrame=0,suppressUntil=0,activeTouch=null;
-  // The legacy handlers are designed for mouse panning. A touch pointer may still
-  // produce a normal click (tap); do not call preventDefault on single-touch events.
-  for(const name of ['pointerdown','pointermove','pointerup','pointercancel']){
-    window.addEventListener(name,e=>{
-      if(!furiosoMobile()||e.pointerType!=='touch'||!graphTarget(e.target)||interactiveControl(e.target))return;
-      e.stopImmediatePropagation();
-    },true);
-  }
-  // Browsers synthesize mouse hover after tapping. Do not run costly hover hit-tests
-  // or rebuild tooltips on devices without hover. Keep actual click/focus/change.
-  for(const name of ['mouseover','mouseout','mouseenter','mouseleave','mousemove','pointerover','pointerout','pointerenter','pointerleave']){
-    window.addEventListener(name,e=>{
-      if(!furiosoMobile())return;
-      if(e.target?.closest?.('#svgwrap,#raccordogram,.characterLegend,#readerText,#fig12-svg'))e.stopImmediatePropagation();
-    },true);
-  }
-  // The upper diagram remains selectable but does not capture scroll/zoom on touch.
-  upper?.addEventListener('wheel',e=>{if(furiosoMobile())e.stopImmediatePropagation()},{capture:true,passive:true});
-  function pair(touches){const a=touches[0],b=touches[1];return {distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}}
-  const unit=x=>Math.max(0,Math.min(1,x));
-  function startPinch(e){
-    if(gesture||e.touches.length!==2)return;
-    if(!Array.from(e.touches).every(t=>wrap.contains(t.target)&&!interactiveControl(t.target)))return;
-    if(e.cancelable)e.preventDefault();
-    const p=pair(e.touches),r=chart.getBoundingClientRect();
-    const fx=unit((p.x-r.left-M.l-PLOT_PADDING)/Math.max(1,r.width-M.l-M.r-PLOT_PADDING*2));
-    const fy=unit(1-(p.y-r.top-M.t-PLOT_PADDING)/Math.max(1,r.height-M.t-M.b-PLOT_PADDING*2));
-    gesture={start:p.distance,last:p.distance,x:p.x-r.left,y:p.y-r.top,cn:state.swapped?fy:fx,cs:state.swapped?fx:fy};
-    chart.style.transformOrigin=`${gesture.x}px ${gesture.y}px`;
-    wrap.classList.add('mobilePinching');
-  }
-  function updatePinch(e){
-    if(!gesture){if(e.touches.length===2)startPinch(e);return}
-    if(e.cancelable)e.preventDefault();
-    if(e.touches.length!==2)return;
-    gesture.last=pair(e.touches).distance;
-    if(!previewFrame)previewFrame=requestAnimationFrame(()=>{
-      previewFrame=0;if(!gesture)return;
-      // A compositor-only preview: the expensive SVG and its observers are untouched
-      // until the gesture is complete. The final state is computed by the original zoomAt.
-      const scale=Math.max(.35,Math.min(4,gesture.last/gesture.start));
-      chart.style.transform=`scale(${scale})`;
-    });
-  }
-  function finishPinch(e,cancelled=false){
-    if(!gesture||(!cancelled&&e.touches.length>=2))return;
-    const g=gesture;gesture=null;
-    if(previewFrame){cancelAnimationFrame(previewFrame);previewFrame=0}
-    chart.style.removeProperty('transform');chart.style.removeProperty('transform-origin');wrap.classList.remove('mobilePinching');
-    suppressUntil=performance.now()+400;
-    if(!cancelled&&Math.abs(g.last/g.start-1)>.025){mobilePinchRenderPending=true;zoomAt(g.start/g.last,'both',g.cn,g.cs)}
-  }
-  wrap.addEventListener('touchstart',e=>{if(!furiosoMobile())return;if(e.touches.length===1){const t=e.touches[0];activeTouch={id:t.identifier,x:t.clientX,y:t.clientY}}else startPinch(e)},{capture:true,passive:false});
-  wrap.addEventListener('touchmove',e=>{if(!furiosoMobile())return;if(gesture||e.touches.length===2){updatePinch(e);return}if(activeTouch&&e.touches.length===1){const t=e.touches[0];if(t.identifier===activeTouch.id&&Math.hypot(t.clientX-activeTouch.x,t.clientY-activeTouch.y)>12)suppressUntil=performance.now()+250}},{capture:true,passive:false});
-  wrap.addEventListener('touchend',e=>{finishPinch(e);if(!e.touches.length)activeTouch=null},{capture:true,passive:true});
-  wrap.addEventListener('touchcancel',e=>{finishPinch(e,true);activeTouch=null},{capture:true,passive:true});
-  window.addEventListener('click',e=>{if(furiosoMobile()&&graphTarget(e.target)&&!interactiveControl(e.target)&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
-  // A double tap is not a desktop double click: use the explicit reset button.
-  window.addEventListener('dblclick',e=>{if(furiosoMobile()&&graphTarget(e.target)&&!interactiveControl(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
-})();
+<script id="mobile-editorial-transition-release">
+if(window.__furiosoEditorialMobile){
+  document.documentElement.classList.remove('initialNoTransitions');
+}
 </script>
 </body></html>
