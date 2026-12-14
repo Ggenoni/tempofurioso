@@ -1105,6 +1105,11 @@ html.furiosoEditorialMobile #infoDrawer .infoGuideContent p,
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent li,
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent blockquote,
 html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{font-family:"Times New Roman",Times,serif;text-align:left!important}
+
+/* Keep the underlying page still while the mobile index is open. */
+html.furiosoEditorialMobile.mobileEditorialIndexOpen,
+html.furiosoEditorialMobile.mobileEditorialIndexOpen body{overflow-y:hidden!important;overscroll-behavior:none}
+html.furiosoEditorialMobile .mobileEditorialIndexMenu{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -1767,12 +1772,31 @@ if(window.__furiosoEditorialMobile){
   const toc=guide.querySelector('.infoToc');
   const indexMenu=document.createElement('div');indexMenu.id='mobileEditorialIndexMenu';indexMenu.className='mobileEditorialIndexMenu';indexMenu.hidden=true;
   toc.querySelector('h3')?.remove();indexMenu.append(toc);actions.append(indexMenu);
+  const indexInertElements=new Set();
   function setIndexOpen(open){
     indexMenu.hidden=!open;indexButton.setAttribute('aria-expanded',String(open));
+    root.classList.toggle('mobileEditorialIndexOpen',open);
+    if(open){
+      for(const element of [originalHeader,document.querySelector('body > main'),document.querySelector('body > footer.projectFooter'),footerbar]){
+        if(element&&!element.inert){element.inert=true;indexInertElements.add(element);}
+      }
+    }else{
+      for(const element of indexInertElements)element.inert=false;
+      indexInertElements.clear();
+    }
   }
   indexButton.addEventListener('click',()=>setIndexOpen(indexMenu.hidden));
-  document.addEventListener('click',event=>{if(!indexMenu.hidden&&!indexMenu.contains(event.target)&&!indexButton.contains(event.target))setIndexOpen(false);});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!indexMenu.hidden){event.preventDefault();setIndexOpen(false);indexButton.focus();}});
+  // Prevent scroll chaining and background gestures even on touch browsers.
+  let indexTouchY=0;
+  document.addEventListener('touchstart',event=>{if(!indexMenu.hidden)indexTouchY=event.touches[0]?.clientY??0;},{passive:true,capture:true});
+  document.addEventListener('touchmove',event=>{
+    if(indexMenu.hidden)return;
+    const y=event.touches[0]?.clientY??indexTouchY,delta=y-indexTouchY;indexTouchY=y;
+    const outside=!indexMenu.contains(event.target);
+    const atEdge=(delta>0&&indexMenu.scrollTop<=0)||(delta<0&&indexMenu.scrollTop+indexMenu.clientHeight>=indexMenu.scrollHeight-1);
+    if((outside||atEdge)&&event.cancelable)event.preventDefault();
+  },{passive:false,capture:true});
+  document.addEventListener('wheel',event=>{if(!indexMenu.hidden&&!indexMenu.contains(event.target)&&event.cancelable)event.preventDefault();},{passive:false,capture:true});
   const sectionButtons=new Map();
   function setSectionOpen(section,open){
     const button=sectionButtons.get(section);if(!button)return;
@@ -1792,7 +1816,7 @@ if(window.__furiosoEditorialMobile){
   function followGuideLink(event){
     const link=event.target.closest('a[href^="#info-"]');if(!link)return;
     const target=document.getElementById(link.hash.slice(1));if(!target)return;
-    event.preventDefault();setIndexOpen(false);
+    event.preventDefault();if(indexMenu.contains(link))setIndexOpen(false);
     if(location.hash!==link.hash)history.pushState(null,'',link.hash);
     revealTarget(target);
   }
@@ -1805,8 +1829,7 @@ if(window.__furiosoEditorialMobile){
     const titleHeight=titlebar.getBoundingClientRect().height;
     root.style.setProperty('--mobileTitleHeight',Math.ceil(titleHeight)+'px');
     const headerCompact=originalHeader.getBoundingClientRect().bottom<=titleHeight;
-    titlebar.classList.toggle('isVisible',headerCompact);
-    if(!headerCompact&&!indexMenu.hidden)setIndexOpen(false);
+    titlebar.classList.toggle('isVisible',headerCompact||!indexMenu.hidden);
     const footer=document.querySelector('body > footer.projectFooter');
     if(footer){
       const r=footer.getBoundingClientRect();
