@@ -1130,7 +1130,7 @@ html.furiosoEditorialMobile .mobileEditorialFooterbar .mobileEditorialFrieze::af
   background:linear-gradient(90deg,
     #122f49 0px,
     #173b58 var(--frieze-fade-start,100%),
-    rgba(23,59,88,.95) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .16),
+    rgba(23,59,88,.90) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .18),
     rgba(23,59,88,.62) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .48),
     rgba(23,59,88,.20) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .76),
     rgba(23,59,88,0) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px)))!important;
@@ -1912,7 +1912,7 @@ if(window.__furiosoEditorialMobile){
     ['body > footer.projectFooter','.projectFooterBottom > span','.projectFooterLogo',305],
     ['.settingsDrawerHeader','h2,p','',110],
     ['.infoDrawerHeader','h2,p','',210],
-    ['.mobileEditorialTitlebar','.mobileEditorialTitlebarTitle','.mobileEditorialIndexButton,.mobileEditorialExportButton',305],
+    ['.mobileEditorialTitlebar','.mobileEditorialTitlebarTitle,.mobileEditorialIndexButton,.mobileEditorialExportButton','.mobileEditorialTopActions svg',260],
     ['.mobileEditorialFooterbar','.mobileEditorialFooterCopy','',305]
   ];
   const bands=specs.map(([selector,text,items,span])=>{
@@ -1930,7 +1930,8 @@ if(window.__furiosoEditorialMobile){
         for(const rect of range.getClientRects())if(rect.width&&rect.height)right=Math.max(right,rect.right);
       }
       for(const el of items){const rect=el.getBoundingClientRect();if(rect.width&&rect.height)right=Math.max(right,rect.right);}
-      const start=Math.min(bounds.width,Math.max(0,Math.ceil(right-bounds.left+8)));
+      const pageBand=band.matches('body > header,body > footer.projectFooter,.mobileEditorialTitlebar,.mobileEditorialFooterbar');
+      const start=Math.min(bounds.width,Math.max(0,Math.ceil(right-bounds.left+(pageBand?4:8))));
       const distance=Math.min(span,Math.max(0,bounds.width-start));
       band.style.setProperty('--frieze-fade-start',start+'px');
       band.style.setProperty('--frieze-fade-span',distance+'px');
