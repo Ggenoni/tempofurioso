@@ -1063,8 +1063,12 @@ html.furiosoEditorialMobile{--mobileTitleHeight:calc(65px + env(safe-area-inset-
 html.furiosoEditorialMobile body>main{padding-top:26px;padding-bottom:34px}
 html.furiosoEditorialMobile .mobileEditorialNotice{margin:0 0 16px;padding:12px 14px}
 html.furiosoEditorialMobile .mobileEditorialNotice p{text-align:left}
-html.furiosoEditorialMobile body>header>.armorDecorLayer,
-html.furiosoEditorialMobile body>footer.projectFooter>.armorDecorLayer{display:none!important}
+/* Keep the frieze only when there is room beyond the actual content.
+   Opacity preserves the layer geometry for measuring, even when hidden. */
+html.furiosoEditorialMobile body>header:not(.mobileEditorialHasFrieze)>.armorDecorLayer,
+html.furiosoEditorialMobile body>footer.projectFooter:not(.mobileEditorialHasFrieze)>.armorDecorLayer{opacity:0!important}
+html.furiosoEditorialMobile .mobileEditorialTitlebar:not(.mobileEditorialHasFrieze) .mobileEditorialFriezeRows,
+html.furiosoEditorialMobile .mobileEditorialFooterbar:not(.mobileEditorialHasFrieze) .mobileEditorialFriezeRows{opacity:0!important}
 html.furiosoEditorialMobile body>header{padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
 html.furiosoEditorialMobile .projectFooter .projectFooterInner{padding:12px max(18px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:none}
 html.furiosoEditorialMobile .mobileEditorialTitlebar{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:0;padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 5px max(18px,env(safe-area-inset-left,0px));isolation:isolate}
@@ -1090,7 +1094,7 @@ html.furiosoEditorialMobile #infoDrawer .infoGuideContent section.mobileEditoria
 html.furiosoEditorialMobile .mobileEditorialIndexMenu .infoToc{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 html.furiosoEditorialMobile .projectFooter .projectFooterLogos{width:100%;flex-wrap:wrap;justify-content:flex-start}
 html.furiosoEditorialMobile .projectFooter .projectFooterLogoDivider{display:none}
-html.furiosoEditorialMobile .projectFooter .projectFooterLogos>a:last-child{flex:0 0 100%;display:flex;justify-content:flex-start;align-items:center}
+html.furiosoEditorialMobile .projectFooter .projectFooterLogos>a:last-child{flex:0 0 auto;display:flex;justify-content:flex-start;align-items:center}
 html.furiosoEditorialMobile .projectFooter .projectFooterLogo--islab{object-position:left center}
 html.furiosoEditorialMobile .mobileEditorialFooterbar .mobileEditorialFrieze::after{background:linear-gradient(90deg,#122f49 0%,#173b58 42%,rgba(23,59,88,.95) 52%,rgba(23,59,88,.62) 70%,rgba(23,59,88,.12) 100%)}
 html.furiosoEditorialMobile .mobileEditorialTopActions{display:flex;align-items:center;gap:12px}
@@ -1110,6 +1114,27 @@ html.furiosoEditorialMobile #infoDrawer .infoGuideContent figcaption{font-family
 html.furiosoEditorialMobile.mobileEditorialIndexOpen,
 html.furiosoEditorialMobile.mobileEditorialIndexOpen body{overflow-y:hidden!important;overscroll-behavior:none}
 html.furiosoEditorialMobile .mobileEditorialIndexMenu{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+/* The two variants keep their layout geometry, but only one is painted at a time. */
+html.furiosoEditorialMobile body>header.mobileEditorialReplaced,
+html.furiosoEditorialMobile body>footer.projectFooter.mobileEditorialReplaced{visibility:hidden!important;pointer-events:none!important}
+</style>
+<style id="content-relative-frieze-fade">
+/* Start the blue-to-frieze fade just after the measured text/logos, not at a fixed page percentage. */
+body > header > .armorDecorLayer::after,
+.projectFooter > .armorDecorLayer::after,
+.settingsDrawerHeader > .armorDecorLayer::after,
+.infoDrawerHeader > .armorDecorLayer::after,
+html.furiosoEditorialMobile .mobileEditorialTitlebar .mobileEditorialFrieze::after,
+html.furiosoEditorialMobile .mobileEditorialFooterbar .mobileEditorialFrieze::after{
+  inset:0!important;width:auto!important;
+  background:linear-gradient(90deg,
+    #122f49 0px,
+    #173b58 var(--frieze-fade-start,100%),
+    rgba(23,59,88,.95) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .16),
+    rgba(23,59,88,.62) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .48),
+    rgba(23,59,88,.20) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px) * .76),
+    rgba(23,59,88,0) calc(var(--frieze-fade-start,100%) + var(--frieze-fade-span,0px)))!important;
+}
 </style>
 </head>
 <body>
@@ -1828,17 +1853,24 @@ if(window.__furiosoEditorialMobile){
     chromeFrame=0;
     const titleHeight=titlebar.getBoundingClientRect().height;
     root.style.setProperty('--mobileTitleHeight',Math.ceil(titleHeight)+'px');
-    const headerCompact=originalHeader.getBoundingClientRect().bottom<=titleHeight;
-    titlebar.classList.toggle('isVisible',headerCompact||!indexMenu.hidden);
+    const titleRect=titlebar.getBoundingClientRect(),headerRect=originalHeader.getBoundingClientRect();
+    const headerCompact=headerRect.bottom<=titleRect.bottom&&headerRect.top<0;
+    const showCompactHeader=headerCompact||!indexMenu.hidden;
+    originalHeader.classList.toggle('mobileEditorialReplaced',showCompactHeader);
+    titlebar.classList.toggle('isVisible',showCompactHeader);
     const footer=document.querySelector('body > footer.projectFooter');
     if(footer){
-      const r=footer.getBoundingClientRect();
-      const visibleHeight=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
-      footerbar.hidden=visibleHeight>=footerbar.getBoundingClientRect().height;
+      const r=footer.getBoundingClientRect(),barRect=footerbar.getBoundingClientRect();
+      const visibleHeight=Math.max(0,Math.min(barRect.bottom,r.bottom)-Math.max(titleRect.top,r.top));
+      const showExtendedFooter=visibleHeight>=barRect.height;
+      footerbar.hidden=showExtendedFooter;
+      footer.classList.toggle('mobileEditorialReplaced',!showExtendedFooter);
     }
   }
   function scheduleChrome(){if(!chromeFrame)chromeFrame=requestAnimationFrame(updateChrome);}
   window.addEventListener('scroll',scheduleChrome,{passive:true});window.addEventListener('resize',scheduleChrome,{passive:true});
+  window.visualViewport?.addEventListener('resize',scheduleChrome,{passive:true});
+  window.visualViewport?.addEventListener('scroll',scheduleChrome,{passive:true});
   if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleChrome);for(const element of [guide,originalHeader,titlebar,footerbar])observer.observe(element);document.addEventListener('DOMContentLoaded',()=>{const footer=document.querySelector('body > footer.projectFooter');if(footer)observer.observe(footer);},{once:true});}
   guide.querySelectorAll('.infoVectorTileButton img').forEach(img=>{img.loading='lazy';img.decoding='async';});
   // The footer is parsed after this block; wait until it exists before initial measurement.
@@ -1874,14 +1906,50 @@ if(window.__furiosoEditorialMobile){
 </footer>
 <script id="footer-fade-after-islab-script">
 (() => {
-  const footer=document.querySelector('.projectFooter'),logo=footer?.querySelector('.projectFooterLogo--islab');
-  if(!footer||!logo)return;
-  const positionFade=()=>{
-    const offset=logo.getBoundingClientRect().right-footer.getBoundingClientRect().left+10;
-    footer.style.setProperty('--footer-logo-fade-start',Math.round(offset)+'px');
-  };
+  // Measure painted text (including wrapping) rather than the width of block containers.
+  const specs=[
+    ['body > header','h1,.subtitle','',420],
+    ['body > footer.projectFooter','.projectFooterBottom > span','.projectFooterLogo',305],
+    ['.settingsDrawerHeader','h2,p','',110],
+    ['.infoDrawerHeader','h2,p','',210],
+    ['.mobileEditorialTitlebar','.mobileEditorialTitlebarTitle','.mobileEditorialIndexButton,.mobileEditorialExportButton',305],
+    ['.mobileEditorialFooterbar','.mobileEditorialFooterCopy','',305]
+  ];
+  const bands=specs.map(([selector,text,items,span])=>{
+    const band=document.querySelector(selector);if(!band)return null;
+    const layer=band.querySelector(':scope > .armorDecorLayer,:scope > .mobileEditorialFrieze');
+    if(!layer)return null;
+    return {band,layer,text:[...band.querySelectorAll(text)],items:items?[...band.querySelectorAll(items)]:[],span};
+  }).filter(Boolean);
+  function positionFade(){
+    for(const {band,layer,text,items,span} of bands){
+      const bounds=layer.getBoundingClientRect();if(bounds.width<=0)continue;
+      let right=bounds.left;
+      for(const el of text){
+        const range=document.createRange();range.selectNodeContents(el);
+        for(const rect of range.getClientRects())if(rect.width&&rect.height)right=Math.max(right,rect.right);
+      }
+      for(const el of items){const rect=el.getBoundingClientRect();if(rect.width&&rect.height)right=Math.max(right,rect.right);}
+      const start=Math.min(bounds.width,Math.max(0,Math.ceil(right-bounds.left+8)));
+      const distance=Math.min(span,Math.max(0,bounds.width-start));
+      band.style.setProperty('--frieze-fade-start',start+'px');
+      band.style.setProperty('--frieze-fade-span',distance+'px');
+      if(window.__furiosoEditorialMobile){
+        // Leave at least a legible decorative area beyond the measured content.
+        const free=bounds.width-start;
+        const minimum=Math.max(120,Math.min(160,Math.ceil(bounds.height)));
+        band.classList.toggle('mobileEditorialHasFrieze',free>=minimum);
+      }
+    }
+  }
   positionFade();
   window.addEventListener('resize',positionFade,{passive:true});
+  window.addEventListener('load',positionFade,{once:true});
+  document.fonts?.ready.then(positionFade);
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(positionFade);
+    for(const {band,text,items} of bands)for(const el of [band,...text,...items])observer.observe(el);
+  }
 })();
 </script>
 <script>if(window.__furiosoEditorialMobile)document.write('<template id="desktopInteractiveApplication">');</script>
