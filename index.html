@@ -1899,7 +1899,6 @@ if(window.__furiosoEditorialMobile){
     const link=event.target.closest('a[href^="#info-"]');if(!link)return;
     const target=document.getElementById(link.hash.slice(1));if(!target)return;
     event.preventDefault();if(indexMenu.contains(link))setIndexOpen(false);
-    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
     revealTarget(target);
   }
   toc.addEventListener('click',followGuideLink);guide.addEventListener('click',followGuideLink);
