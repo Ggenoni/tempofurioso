@@ -1116,7 +1116,13 @@ html.furiosoEditorialMobile.mobileEditorialIndexOpen,
 html.furiosoEditorialMobile.mobileEditorialIndexOpen body{overflow-y:hidden!important;overscroll-behavior:none}
 html.furiosoEditorialMobile .mobileEditorialIndexMenu{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 /* The index is anchored to the currently visible header, without replacing it. */
-html.furiosoEditorialMobile body>.mobileEditorialIndexMenu{position:fixed;top:var(--mobileIndexTop, var(--mobileTitleHeight));max-height:var(--mobileIndexMaxHeight,calc(100dvh - var(--mobileTitleHeight) - 16px));z-index:66}
+html.furiosoEditorialMobile body>.mobileEditorialIndexMenu{position:fixed;top:var(--mobileIndexTop, var(--mobileTitleHeight));max-height:var(--mobileIndexMaxHeight,calc(100dvh - var(--mobileTitleHeight) - var(--mobileFooterHeight)));z-index:64}
+html.furiosoEditorialMobile.mobileEditorialIndexOpen body>footer.projectFooter{z-index:65}
+html.furiosoEditorialMobile:has(#infoVectorTileDialog[open]),
+html.furiosoEditorialMobile:has(#infoVectorTileDialog[open]) body{overflow-y:hidden!important;overscroll-behavior:none}
+html.furiosoEditorialMobile #infoVectorTileDialog[open]{overscroll-behavior:contain}
+html.furiosoEditorialMobile #infoVectorTileDialog[open] .infoVectorTileDialogCanvas{overscroll-behavior:contain;touch-action:pan-y pan-x pinch-zoom}
+html.furiosoEditorialMobile:has(#infoVectorTileDialog[open]) .mobileEditorialScrollTrack{visibility:hidden!important;pointer-events:none!important}
 /* Keep the page scrollable, but paint its scrollbar only alongside the guide. */
 html.furiosoEditorialMobile,html.furiosoEditorialMobile body{scrollbar-width:none;-ms-overflow-style:none}
 html.furiosoEditorialMobile::-webkit-scrollbar,html.furiosoEditorialMobile body::-webkit-scrollbar{display:none;width:0;height:0}
@@ -1152,6 +1158,18 @@ html.furiosoEditorialMobile .mobileEditorialFooterbar .mobileEditorialFrieze::af
 </head>
 <body>
 <header><span class="armorDecorLayer" aria-hidden="true"><span class="armorDecorRepeats" aria-hidden="true"></span><span class="armorDecorFullFrame" aria-hidden="true"></span></span><h1>Atlante cronologico del <em>Furioso</em></h1><p class="subtitle">Una mappa interattiva tra tempo della storia e ordine del racconto nell'<em>Orlando furioso</em></p></header>
+<script id="mobile-editorial-early-actions">
+if(window.__furiosoEditorialMobile){
+  const actions=document.createElement('div');actions.className='mobileEditorialTopActions';
+  actions.innerHTML='<button class="mobileEditorialIndexButton" type="button" aria-controls="mobileEditorialIndexMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Indice</button><button id="mobileEditorialFullExportData" type="button" class="mobileEditorialExportButton"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 2.5v8.2M5.8 7.8 9 11l3.2-3.2M3 13.2v2.3h12v-2.3"/></svg><span>Esporta dati</span></button>';
+  document.querySelector('body > header').append(actions);
+  actions.addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button||button.dataset.editorialReady)return;
+    if(button.classList.contains('mobileEditorialIndexButton'))button.dataset.editorialPending=String(button.dataset.editorialPending!=='true');
+    else button.dataset.editorialPending='true';
+  });
+}
+</script>
 <main>
 <section class="mobileEditorialNotice" aria-labelledby="mobileEditorialNoticeTitle">
   <h2 id="mobileEditorialNoticeTitle">Avvertenza</h2>
@@ -1804,11 +1822,10 @@ if(window.__furiosoEditorialMobile){
   titlebar.className='mobileEditorialTitlebar';
   const compactTitle=document.createElement('div');compactTitle.className='mobileEditorialTitlebarTitle';compactTitle.setAttribute('aria-hidden','true');
   compactTitle.innerHTML=originalTitle.innerHTML;titlebar.append(compactTitle);
-  const actions=document.createElement('div');actions.className='mobileEditorialTopActions';
-  actions.innerHTML='<button class="mobileEditorialIndexButton" type="button" aria-controls="mobileEditorialIndexMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Indice</button>';
-  const mobileExport=document.createElement('button');mobileExport.id='mobileEditorialExportData';mobileExport.type='button';mobileExport.className='mobileEditorialExportButton';
-  mobileExport.innerHTML='<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 2.5v8.2M5.8 7.8 9 11l3.2-3.2M3 13.2v2.3h12v-2.3"/></svg><span>Esporta dati</span>';
-  actions.append(mobileExport);
+  const fullActions=originalHeader.querySelector('.mobileEditorialTopActions');
+  const actions=fullActions.cloneNode(true);
+  const mobileExport=actions.querySelector('.mobileEditorialExportButton');mobileExport.id='mobileEditorialExportData';
+  for(const button of actions.querySelectorAll('button'))delete button.dataset.editorialPending;
   titlebar.append(actions);originalHeader.after(titlebar);
   const footerbar=document.createElement('div');footerbar.className='mobileEditorialFooterbar';
   footerbar.innerHTML='<span class="mobileEditorialFooterCopy">© 2026 Università degli Studi di Milano</span>';
@@ -1818,13 +1835,11 @@ if(window.__furiosoEditorialMobile){
     const rows=document.createElement('span');rows.className='mobileEditorialFriezeRows';frieze.append(rows);bar.prepend(frieze);
   }
   const indexButton=actions.querySelector('.mobileEditorialIndexButton');
-  const fullActions=actions.cloneNode(true);
   const fullIndexButton=fullActions.querySelector('.mobileEditorialIndexButton');
   const fullExport=fullActions.querySelector('.mobileEditorialExportButton');
-  fullExport.id='mobileEditorialFullExportData';
-  originalHeader.append(fullActions);
+  fullIndexButton.dataset.editorialReady='true';
   fullIndexButton.addEventListener('click',()=>setIndexOpen(indexMenu.hidden));
-  fullExport.addEventListener('click',()=>mobileExport.click());
+  fullExport.addEventListener('click',()=>{if(fullExport.dataset.editorialReady)mobileExport.click();});
   const syncFullExport=()=>{
     fullExport.disabled=mobileExport.disabled;
     fullExport.querySelector('span').textContent=mobileExport.querySelector('span').textContent;
@@ -1905,7 +1920,6 @@ if(window.__furiosoEditorialMobile){
     const viewportLeft=viewport?.offsetLeft??0,viewportRight=viewportLeft+(viewport?.width??window.innerWidth);
     const visibleTop=Math.max(viewportTop,showCompactHeader?titleRect.bottom:headerRect.bottom);
     indexMenu.style.setProperty('--mobileIndexTop',Math.ceil(visibleTop)+'px');
-    indexMenu.style.setProperty('--mobileIndexMaxHeight',Math.max(0,Math.floor(viewportBottom-visibleTop-16))+'px');
     const footer=document.querySelector('body > footer.projectFooter');
     const barRect=footerbar.getBoundingClientRect();
     let visibleBottom=Math.min(viewportBottom,barRect.top);
@@ -1918,6 +1932,7 @@ if(window.__furiosoEditorialMobile){
       footer.classList.toggle('mobileEditorialReplaced',!showExtendedFooter);
       if(showExtendedFooter)visibleBottom=Math.min(viewportBottom,r.top);
     }
+    indexMenu.style.setProperty('--mobileIndexMaxHeight',Math.max(0,Math.floor(visibleBottom-visibleTop))+'px');
     const guideRect=guide.getBoundingClientRect();
     const trackTop=Math.max(visibleTop,guideRect.top),trackBottom=Math.min(visibleBottom,guideRect.bottom);
     const trackHeight=Math.max(0,trackBottom-trackTop);
@@ -1958,6 +1973,8 @@ if(window.__furiosoEditorialMobile){
   // The footer is parsed after this block; wait until it exists before initial measurement.
   document.addEventListener('DOMContentLoaded',()=>{updateChrome();revealHash();},{once:true});
   updateChrome();
+  if(fullIndexButton.dataset.editorialPending==='true')setIndexOpen(true);
+  delete fullIndexButton.dataset.editorialPending;
 }
 </script>
 <script>if(window.__furiosoEditorialMobile)document.write('<template id="desktopChartMarkup">');</script>
@@ -15611,6 +15628,11 @@ if(window.__furiosoEditorialMobile){
           clearTimeout(timeout);mobileExport.disabled=false;mobileExport.removeAttribute('aria-busy');label.textContent='Esporta dati';
         }
       });
+      const fullExport=document.getElementById('mobileEditorialFullExportData');
+      if(fullExport){
+        fullExport.dataset.editorialReady='true';
+        if(fullExport.dataset.editorialPending==='true'){delete fullExport.dataset.editorialPending;setTimeout(()=>mobileExport.click(),0);}
+      }
     }
     inactive.before(sharedStyles);
     inactive.remove();
@@ -17893,9 +17915,29 @@ if(window.__furiosoEditorialMobile){
   document.addEventListener('keydown',noteMainActivity,{passive:true});
   document.addEventListener('pointerdown',noteMainActivity,{passive:true});
   }
-  close?.addEventListener('click',()=>dialog.close());
+  let mobilePreviewController=null;
+  function cancelMobilePreview(){
+    if(!window.__furiosoEditorialMobile)return;
+    mobilePreviewController?.abort();mobilePreviewController=null;
+  }
+  function closePreview(){
+    cancelMobilePreview();dialog.close();
+  }
+  close?.addEventListener('click',closePreview);
+  if(window.__furiosoEditorialMobile){
+    dialog.addEventListener('cancel',event=>{event.preventDefault();closePreview();});
+    // Native modal inertness is supplemented by scroll locking for touch browsers.
+    const blockBackgroundScroll=event=>{
+      if(dialog.open&&!canvas.contains(event.target)&&event.cancelable)event.preventDefault();
+    };
+    document.addEventListener('touchmove',blockBackgroundScroll,{passive:false,capture:true});
+    document.addEventListener('wheel',blockBackgroundScroll,{passive:false,capture:true});
+  }
   // Anche l'SVG ingrandito non deve restare nascosto nel DOM dopo la chiusura.
-  dialog.addEventListener('close',()=>{previewOpenSerial++;currentPreviewKey=null;canvas.replaceChildren()});
+  dialog.addEventListener('close',()=>{
+    if(window.__furiosoEditorialMobile&&dialog.open)return;
+    cancelMobilePreview();previewOpenSerial++;currentPreviewKey=null;canvas.replaceChildren();
+  });
   // Le miniature sono immagini ad alta densita' di pixel gia' pronte nel markup.
   // Solo l'ingrandimento decodifica l'SVG originale, una singola volta per tassello.
   let precomputedRecords=null,previewOpenSerial=0,currentPreviewKey=null;
@@ -17934,7 +17976,57 @@ if(window.__furiosoEditorialMobile){
   window.addEventListener('resize',()=>{
     if(dialog.open&&currentPreviewKey)measurePreviewDialog(currentPreviewKey);
   },{passive:true});
-  async function getOriginalSource(button,key){
+  function checkPreviewAbort(signal){if(signal?.aborted)throw new DOMException('Anteprima annullata','AbortError');}
+  async function mobilePreviewTurn(signal){
+    await new Promise(resolve=>setTimeout(resolve,0));checkPreviewAbort(signal);
+  }
+  async function unpackMobilePreview(compressed,signal){
+    checkPreviewAbort(signal);
+    // The costly base64/gzip/JSON work is cancellable even while running.
+    if(typeof Worker==='function'&&typeof URL.createObjectURL==='function'){
+      try{
+        return await new Promise((resolve,reject)=>{
+          const code=`self.onmessage=async({data})=>{try{
+            const binary=atob(data),bytes=new Uint8Array(binary.length);
+            for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+            const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+            const record=JSON.parse(await new Response(stream).text());
+            self.postMessage({record});
+          }catch(error){self.postMessage({error:String(error)})}};`;
+          const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+          let worker;
+          try{worker=new Worker(url);}catch(error){URL.revokeObjectURL(url);reject(error);return;}
+          const finish=(error,record)=>{
+            signal.removeEventListener('abort',abort);worker.terminate();URL.revokeObjectURL(url);
+            if(error)reject(error);else resolve(record);
+          };
+          const abort=()=>finish(new DOMException('Anteprima annullata','AbortError'));
+          signal.addEventListener('abort',abort,{once:true});
+          worker.onmessage=event=>event.data.error?finish(new Error(event.data.error)):finish(null,event.data.record);
+          worker.onerror=event=>{event.preventDefault();finish(new Error('Worker non disponibile'));};
+          try{worker.postMessage(compressed);}catch(error){finish(error);}
+        });
+      }catch(error){checkPreviewAbort(signal);}
+    }
+    // Fallback for environments where blob workers are unavailable (e.g. CSP).
+    await mobilePreviewTurn(signal);
+    const binary=atob(compressed),bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    const abort=()=>{reader.cancel().catch(()=>{});};
+    signal.addEventListener('abort',abort,{once:true});
+    const decoder=new TextDecoder(),parts=[];
+    try{
+      while(true){
+        const {done,value}=await reader.read();checkPreviewAbort(signal);
+        if(done)break;parts.push(decoder.decode(value,{stream:true}));
+        await mobilePreviewTurn(signal);
+      }
+      parts.push(decoder.decode());await mobilePreviewTurn(signal);
+      return JSON.parse(parts.join(''));
+    }finally{signal.removeEventListener('abort',abort);reader.releaseLock();}
+  }
+  async function getOriginalSource(button,key,signal){
     if(button.__exactSource&&button.__exactBox)return [button.__exactSource,button.__exactBox];
     if(!precomputedRecords){
       const el=document.getElementById('info-vector-precomputed');
@@ -17942,7 +18034,8 @@ if(window.__furiosoEditorialMobile){
     }
     const compressed=precomputedRecords[key];
     if(!compressed)throw new Error('Miniatura vettoriale non disponibile');
-    const record=JSON.parse(await unpackPreview('gzip:'+compressed));
+    const record=signal?await unpackMobilePreview(compressed,signal):JSON.parse(await unpackPreview('gzip:'+compressed));
+    if(signal)await mobilePreviewTurn(signal);
     const parsed=new DOMParser().parseFromString(record.svg,'image/svg+xml');
     if(parsed.querySelector('parsererror')||parsed.documentElement?.localName!=='svg'||!Array.isArray(record.box))
       throw new Error('SVG non valido');
@@ -17958,10 +18051,14 @@ if(window.__furiosoEditorialMobile){
     measurePreviewDialog(key);
     showPreviewLoading();
     if(!dialog.open)dialog.showModal();
-    getOriginalSource(button,key).then(([source,box])=>{
+    cancelMobilePreview();
+    const signal=window.__furiosoEditorialMobile?(mobilePreviewController=new AbortController()).signal:undefined;
+    getOriginalSource(button,key,signal).then(async ([source,box])=>{
+      if(signal)await mobilePreviewTurn(signal);
       if(serial!==previewOpenSerial||!dialog.open)return;
       canvas.replaceChildren(crop(source,box));
     }).catch(err=>{
+      if(signal?.aborted)return;
       if(serial===previewOpenSerial&&dialog.open){
         canvas.replaceChildren();
         const fallback=window.__furiosoEditorialMobile&&button.querySelector('img');
@@ -17975,7 +18072,7 @@ if(window.__furiosoEditorialMobile){
       console.warn('Anteprima vettoriale:',err);
     });
   }));
-  dialog.addEventListener('click',ev=>{if(ev.target!==dialog)return;const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()});
+  dialog.addEventListener('click',ev=>{if(ev.target!==dialog)return;const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closePreview()});
   // Le miniature salvate sono ripristinate fuori dal DOM prima della prima apertura:
   // il pannello puo' mostrarle immediatamente, anche scorrendo rapidamente.
   if(window.__furiosoEditorialMobile)return;
